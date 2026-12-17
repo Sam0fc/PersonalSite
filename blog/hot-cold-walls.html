@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thermal Fractionation in Ice Cores - Sam Hutton</title>
+<link rel="stylesheet" href="../style/style.css">
+<link rel="stylesheet" href="../style/blog.css">
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['\\(', '\\)']],
+    displayMath: [['\\[', '\\]']],
+    macros: { LaTeX: '{\\rm L\\kern-.36em\\raise.3em{\\scriptstyle A}\\kern-.15em T\\kern-.1667em\\lower.5ex{E}\\kern-.125em X}' }
+  },
+  startup: {
+    ready() {
+      MathJax.startup.defaultReady();
+      MathJax.startup.input[0].preFilters.add(({ math }) => { math.math = siunitxTranslate(math.math); });
+    }
+  }
+};
+</script>
+<script src="../blog/assets/siunitx.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+
+</head>
+<body>
+	<div class="page-head">
+		<a href='../blog.html'> <img src="../assets/cover.png" alt="Lorenz Attractor"> </a>
+		<h1> Thermal Fractionation in Ice Cores </h1>
+	</div>
+	<div class="content">
+	<article class="post-wrapper blog-post">
+<p>In a lecture course last year on ice cores, I was told that there are two reasons we get isotope fractionation in ice cores. One is a gravitational effect, and one is a thermal effect.</p>
+<p>The gravitational effect was fairly intuitive; it's basically buoyancy on a micro scale. We have no problem with heavier liquids underlying lighter ones in a beaker, so doing that in an Ice Core (sort of) makes sense. <em>massive simplification alert</em>.</p>
+<p>The thermal effect is a bit different. By the same analogy, it's a bit like holding a hair dryer to your beaker and the two liquids arranging themselves perpendicular to the heat. It's the sort of thing that when you hear it, you go &quot;yeah, sure I bet the maths works out&quot;.</p>
+<p>This wasn't satisfying to me; I had to get some intuition for actually why that happens; so I tried to simulate it.</p>
+<h2 id="wait-this-doesn-t-work">Wait, this doesn't work?</h2>
+<p>My first go was super simple; I said okay; there are a few isotopes in the ice, and they move based on the temperature of the surrounding ice; hot to cold. With just the rule that they randomly move according to temperature (i.e. their position):</p>
+<pre class="highlight"><code><span class="n">T</span> <span class="o">=</span> <span class="n">T_hot</span> <span class="o">+</span> <span class="p">(</span><span class="n">T_cold</span> <span class="o">-</span> <span class="n">T_hot</span><span class="p">)</span> <span class="o">*</span> <span class="n">x</span> <span class="o">/</span> <span class="n">L</span>
+</code></pre>
+
+<!-- First model: no collisions, each disk kicked about at a linear background temperature T(x).
+     build_blog.py inserts this file at the %%fig:background%% marker in the "Thermal Fractionation in Ice Cores" note (slug hot-cold-walls).
+     Blank lines are stripped on insert, so markdown leaves it alone. The sim is blog/hot-cold-walls/sim.js, drawn by box.js. -->
+<div class="sim-widget">
+<style>
+.sim { margin: 1.5rem 0; }  /* box.js draws the dark panel round the box */
+.sim canvas { display: block; width: 100%; }
+</style>
+<script src="hot-cold-walls/sim.js"></script>
+<script src="hot-cold-walls/box.js"></script>
+<figure class="sim"><canvas aria-label="Animation of light and heavy disks that pass through each other, in a box shaded from hot on the left to cold on the right"></canvas></figure>
+<script>HardDiskBox.animate(document.currentScript.previousElementSibling, { background: true, collisions: false }, { settle: 300000 });  // the fast-forward button runs this many steps</script>
+</div>
+<p>I didn't get any fractionation, I just got a bunching up of the particles down the cold end. Now this is a little realistic, in that we've worked out that colder gases are denser.</p>
+<p><div class="math-block">\[ pV = nRT\]</div>
+ Oh. That's Obvious.</p>
+<p>Still no thermal fractionation of heavy things though.</p>
+<h2 id="collisions">Collisions</h2>
+<p>The missing link is interactions between the particles. Actually, the dense gas at the cold end is smashing against itself all the time, and it's just the heavy ones that fly away! The pressure exerted is the key to why this happens.</p>
+<!-- Second model: the same background temperature, with the disks colliding.
+     build_blog.py inserts this file at the %%fig:collisions%% marker in the "Thermal Fractionation in Ice Cores" note (slug hot-cold-walls).
+     Blank lines are stripped on insert, so markdown leaves it alone. The sim is blog/hot-cold-walls/sim.js, drawn by box.js. -->
+<div class="sim-widget">
+<style>
+.sim { margin: 1.5rem 0; }  /* box.js draws the dark panel round the box */
+.sim canvas { display: block; width: 100%; }
+</style>
+<script src="hot-cold-walls/sim.js"></script>
+<script src="hot-cold-walls/box.js"></script>
+<figure class="sim"><canvas aria-label="Animation of colliding light and heavy disks in a box shaded from hot on the left to cold on the right"></canvas></figure>
+<script>HardDiskBox.animate(document.currentScript.previousElementSibling, { background: true, collisions: true }, { settle: 200000 });  // the fast-forward button runs this many steps</script>
+</div>
+<p>Though... my model underestimates the effect. I wonder why that is?</p>
+<h2 id="oh-and-the-background-temperature">Oh and the background temperature.</h2>
+<p>We were resetting the temperature according to some predetermined background distribution. My simple simulation assumed it was linear. In reality (or at least, kinetic models), particles are moving at different speeds. This allows us to move energy around; the fast particles can race around carrying heat from the top down to the bottom and the slow particles can stagnate anywhere, not just at the bottom.</p>
+<!-- Final model: colliding disks between a hot wall and a cold wall, no background temperature.
+     build_blog.py inserts this file at the %%fig:disks%% marker in the "Thermal Fractionation in Ice Cores" note (slug hot-cold-walls).
+     Blank lines are stripped on insert, so markdown leaves it alone. The sim is blog/hot-cold-walls/sim.js, drawn by box.js. -->
+<div class="sim-widget">
+<style>
+.sim { margin: 1.5rem 0; }  /* box.js draws the dark panel round the box */
+.sim canvas { display: block; width: 100%; }
+</style>
+<script src="hot-cold-walls/sim.js"></script>
+<script src="hot-cold-walls/box.js"></script>
+<figure class="sim"><canvas aria-label="Animation of colliding light and heavy disks between a hot wall on the left and a cold wall on the right"></canvas></figure>
+<script>HardDiskBox.animate(document.currentScript.previousElementSibling, { collisions: true }, { settle: 100000 });  // the fast-forward button runs this many steps</script>
+</div>
+<h3 id="references">References</h3>
+<ul>
+<li><a href="https://openlibrary.org/isbn/9780521408448">Chapman &amp; Cowling, 1970</a></li>
+<li><a href="https://doi.org/10.1126/science.242.4886.1675">Craig et al., 1988</a></li>
+<li><a href="https://doi.org/10.1016/S0016-7037(02)01115-8">Grachev &amp; Severinghaus, 2003</a></li>
+<li><a href="https://doi.org/10.1029/2011GL049444">Kobashi et al., 2011</a></li>
+<li><a href="https://doi.org/10.1038/34346">Severinghaus et al., 1998</a></li>
+<li><a href="https://doi.org/10.1029/2000GC000146">Severinghaus et al., 2001</a></li>
+</ul>
+
+	</article>
+	</div>
+	<div class="footer">
+		<h1> <a href='../index.html'> Sam Hutton </a> </h1><p><i> Climate &amp; Data Science </i> </p>
+	</div>
+<script> window.onload = function() { document.documentElement.style.opacity = '1'; }
+</script>
+</body>
+</html>

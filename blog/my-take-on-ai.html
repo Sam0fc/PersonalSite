@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Take on AI - Sam Hutton</title>
+<link rel="stylesheet" href="../style/style.css">
+<link rel="stylesheet" href="../style/blog.css">
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['\\(', '\\)']],
+    displayMath: [['\\[', '\\]']],
+    macros: { LaTeX: '{\\rm L\\kern-.36em\\raise.3em{\\scriptstyle A}\\kern-.15em T\\kern-.1667em\\lower.5ex{E}\\kern-.125em X}' }
+  },
+  startup: {
+    ready() {
+      MathJax.startup.defaultReady();
+      MathJax.startup.input[0].preFilters.add(({ math }) => { math.math = siunitxTranslate(math.math); });
+    }
+  }
+};
+</script>
+<script src="../blog/assets/siunitx.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+
+</head>
+<body>
+	<div class="page-head">
+		<a href='../blog.html'> <img src="../assets/cover.png" alt="Lorenz Attractor"> </a>
+		<h1> My Take on AI </h1>
+	</div>
+	<div class="content">
+	<article class="post-wrapper blog-post">
+<p>This post has changed a number of times over the last year or so. It is made mostly of my raw opinion, influenced by how I have adapted my workflow alongside LLM based tools for programming and research.</p>
+<h2 id="what-s-up-with-ai">What's up with AI?</h2>
+<h3 id="glorified-autocomplete">Glorified Autocomplete</h3>
+<p>When I was writing my Masters Project, AI based code completion was starting to become commonplace and the &quot;ask a question&quot; style integration had just hit VSCode. The code complete was pretty useful, saved me looking up the call signature of a function 10 times in a session, though the question asking, at the time, felt like a gimmick, and one that often got easy things wrong.</p>
+<p>In a sense, transformer based next token prediction, which forms the pre-training backbone of modern LLMs is a well designed autocomplete model. It has awareness of long and short term context, and predicts forward, one token at a time. This can be useful, and is much cheaper in compute and environmetnal impact than an agentic loop which produces internal &quot;thinking&quot; tokens.</p>
+<h3 id="learning">Learning</h3>
+<p>I find using an agentic programming loop is dangerous. It is easy to mislead yourself into getting something confidently wrong. You don't end up struggling through trying to understand the problem, and instead an edifice of code simply appears. This makes it hard to maintain, and also hard to develop skills that you will need to use to maintain, edit or explain the code. (See <a href="https://pages.cs.wisc.edu/~remzi/Naur.pdf">Programming as Theory Building</a>, Naur, 1985)</p>
+<h3 id="licensing">Licensing</h3>
+<p>AI models are trained on a large indiscriminate corpus of internet and archive scraped text. This means that you can't be certain that you're using someone's work with permission. I find this to be majorly disqualifying for using it in the production of written works; uncertainty of plagiarism is academically dishonest and scary.</p>
+<p>By a similar argument, though, I think this doesn't hold as strongly for programming. Code online is widely considered fair to use, copy/paste, and otherwise integrate. The functionality of code can be verified, and there are a small set of commonly accepted solutions for normal problems in programming.</p>
+<h3 id="climate">Climate</h3>
+<p><a href="https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf">OpenAI (2026)</a> shows that the mean cost per prompt in energy and therefore Carbon is 2.9 Wh and 1.5 gCO2e. <a href="https://arxiv.org/abs/2508.15734">Google (2025)</a> reports 0.24 Wh and 0.03 gCO2e for the median Gemini text prompt.</p>
+<p>For water use, <a href="https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf">OpenAI (2026)</a> shows the usage on average to be 0.97 mL on site for cooling, plus 11 mL used to generate the electricity. The median figures are 0.002 mL and 0.91 mL.</p>
+<p>It's my opinion that this is within the margin of acceptable use for personal computing; streaming high throughput video e.g. Netflix costs ~77 Wh and ~36 gCO2 per hour (<a href="https://www.carbonbrief.org/factcheck-what-is-the-carbon-footprint-of-streaming-video-on-netflix/">IEA, 2020</a>), about the same as 25 mean prompts.</p>
+<p>I am vegan, and know that each time I choose not to eat a burger, I save ~160 L of water (a 113 g beef patty at 1,451 L/kg; <a href="https://ourworldindata.org/grapher/water-withdrawals-per-kg-poore">Poore &amp; Nemecek, 2018</a>). That is about 14,000 mean prompts' worth.</p>
+<p>These numbers don't take into account the large cost of training, nor the scaling effects; i.e. individual AI usage may not be massively harmful, but the construction of large numbers of datacentres requires more energy. This is a fair point.</p>
+<p>Depending on the work, saving time may also have a positive climate impact, but this is hard to quantify.</p>
+<h3 id="in-the-workplace">In the Workplace</h3>
+<p>Working in software engineering, AI is everywhere. It's also clear that with professional tier models, the speed to ship code is faster. In many cases, the code quality is also better. The remaining problem is maintainability and accountability.</p>
+<p>The solution to both, in my opinion, is thorough reviews, focusing on logic. If you can't explain the code your AI tool generated to a colleague, then you are not going to be able to maintain it, nor can you guarantee its safety.</p>
+<h3 id="unfortunately-it-is-better-than-me">Unfortunately, it is better than me.</h3>
+<p>When it comes to writing data analysis code, which is the thing I have been doing for the last 5 years, at a high academic and professional standard, I can no longer claim to be better than AI agents. There is still some use for my brain in architecture, general pipeline structure, data splits, decisions on what to investigate, and general good code quality practice; but the majority of the code that I write can be written faster and likely smarter by a frontier model.</p>
+<p>This is a quite scary conclusion.</p>
+<h3 id="so">So?</h3>
+<p>I believe it is possible to ethically and productively make use of AI tools. This requires care, and I don't claim to be perfect in drawing this line. I've set myself guidelines below; you can judge whether you think I'm using AI too much or too little.</p>
+<h2 id="my-lines">My Lines</h2>
+<ul>
+<li>I will not use AI to write substantive text of any kind. I will not use AI to directly produce images that would otherwise have been created by an artist.</li>
+<li>Any AI generated code is thoroughly reviewed by human before being put into a production system.</li>
+<li>AI usage should be minimised while learning new processes, tools and skills.</li>
+<li>If using AI for search/retrieval, I will verify the claim against the source before repeating.</li>
+<li>I will not input confidential credentials, data, code or other work into an LLM hosted by a large model provider.</li>
+<li>Always weigh the knowledge of AI climate impacts against the alternatives; don't use AI frivolously.</li>
+<li>Do not trust or quote numbers and values generated by AI code until after a thorough code review.</li>
+</ul>
+
+	</article>
+	</div>
+	<div class="footer">
+		<h1> <a href='../index.html'> Sam Hutton </a> </h1><p><i> Climate &amp; Data Science </i> </p>
+	</div>
+<script> window.onload = function() { document.documentElement.style.opacity = '1'; }
+</script>
+</body>
+</html>

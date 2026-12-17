@@ -27,8 +27,86 @@ body{
 	flex-direction: column;
 	align-items: center;
 	justify-content: center;
-	height: 90vh;
+	/* Fill the first screen except a strip at the bottom where the top of the
+	   headshot peeks in (8px is the body's default top margin). */
+	--peek: 3.5rem;
+	height: calc(100vh - 8px - var(--peek));
+	height: calc(100svh - 8px - var(--peek));
 	font-family: 'Palatino', serif;
+}
+
+.divider{
+	width: 8rem;
+	border: none;
+	border-top: 1px solid #585b70;
+	margin: 0.5rem 0 0;
+}
+
+.about{
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 1.5rem;
+	padding-bottom: 2.5rem;
+	font-family: 'Palatino', serif;
+}
+
+.about img{
+	width: 10rem;
+	height: 10rem;
+	border-radius: 50%;
+	object-fit: cover;
+	border: 3px solid #313244;
+}
+
+.about p{
+	max-width: 34rem;
+	font-size: 1.3rem;
+	line-height: 1.6;
+	text-align: center;
+}
+
+.about a{
+	color: #89b4fa;
+}
+
+/* the home page's AI disclosure: small, wide, at the very bottom of the page */
+.ai-disclosure{
+	max-width: 72rem;
+	margin: auto auto 0.8rem;  /* top auto: pushed down to the bottom of the page */
+	color: #9399b2;
+	font-family: 'Palatino', serif;
+	font-size: 0.72rem;
+	line-height: 1.45;
+	text-align: center;
+	text-wrap: balance;  /* lines of even length */
+}
+
+.ai-disclosure h2{
+	font-family: 'Source Sans Pro', sans-serif;
+	font-size: 0.75rem;
+	margin: 0 0 0.15rem;
+	color: #a6adc8;
+}
+
+.ai-disclosure a{
+	color: #89b4fa;
+}
+
+/* Laptop and wider: photo to the left of the blurb. The photo is taller than
+   the text, so centring them keeps the photo's top edge where it peeks in. */
+@media (min-width: 48rem){
+	.about{
+		flex-direction: row;
+		justify-content: center;
+		gap: 2.5rem;
+	}
+	.about img{
+		flex-shrink: 0;
+	}
+	.about p{
+		text-align: left;
+	}
 }
 h1{ 
 	color:#cdd6f4;
@@ -104,9 +182,7 @@ a:hover{
 
 .panel{ 
 	background-color: #313244;
-	border-radius: 10px;
 	padding: 1rem;
-	box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
 	transition: transform 0.3s ease;
 	height:20rem;
 	font-size: 1rem;
@@ -122,7 +198,6 @@ a:hover{
 	height:50%;
 	padding:0.1em;
 	margin-bottom:1rem;
-	border-radius: 1em;
 	background-color: white;
 }
 
@@ -137,8 +212,16 @@ a:hover{
 	bottom: 0;
 	margin-top: auto;
 	text-align: right;
-	background-color: #1e1e2e;
+	/* no background, so the content shows through; only the name below has one */
+	pointer-events: none;  /* clicks and text selection reach the content underneath */
+}
 
+.footer h1{
+	display: inline-block;  /* the background hugs the name instead of spanning the page */
+	background-color: #1e1e2e;
+	padding: 0 0.4rem;
+	border-radius: 6px;
+	pointer-events: auto;
 }
 
 .panel:hover{

@@ -1,0 +1,1025 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Papers - Sam Hutton</title>
+<link rel="stylesheet" href="./style/style.css">
+<link rel="stylesheet" href="./style/blog.css">
+<link rel="stylesheet" href="./style/papers.css">
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['\\(', '\\)']],
+    displayMath: [['\\[', '\\]']],
+    macros: { degree: '{^\\circ}', LaTeX: '{\\rm L\\kern-.36em\\raise.3em{\\scriptstyle A}\\kern-.15em T\\kern-.1667em\\lower.5ex{E}\\kern-.125em X}' }
+  },
+  startup: {
+    ready() {
+      MathJax.startup.defaultReady();
+      MathJax.startup.input[0].preFilters.add(({ math }) => { math.math = siunitxTranslate(math.math); });
+    }
+  }
+};
+</script>
+<script src="./blog/assets/siunitx.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head>
+<body>
+	<div class="page-head">
+		<a href='./index.html'> <img src="./assets/cover.png" alt="Lorenz Attractor" ></a>
+		<h1> Papers </h1>
+	</div>
+	<div class="papers-layout">
+	<nav class="papers-sidebar" aria-label="Sections">
+<a href="#some-of-my-favourites">Some of my favourites</a>
+<a href="#ice-cores-past-climate">Ice cores &amp; past climate</a>
+<a href="#antarctica">Antarctica</a>
+<a href="#amoc-ocean-circulation-tipping-points">AMOC, ocean circulation &amp; tipping points</a>
+<a href="#ocean-biogeochemistry-plankton">Ocean biogeochemistry &amp; plankton</a>
+<a href="#climate-the-classic-maya">Climate &amp; the Classic Maya</a>
+<a href="#sediment-cores">Sediment cores</a>
+<a href="#machine-learning-image-analysis">Machine learning &amp; image analysis</a>
+<a href="#programming">Programming</a>
+<a href="#chaos-dynamical-systems">Chaos &amp; dynamical systems</a>
+<a href="#ice-melt-stratified-fluids">Ice melt &amp; stratified fluids</a>
+<a href="#landfill-methane-plume-modelling">Landfill methane &amp; plume modelling</a>
+<a href="#rivers-estuaries-the-great-ouse">Rivers, estuaries &amp; the Great Ouse</a>
+	</nav>
+	<main class="post-wrapper blog-post papers">
+<section class="favourites">
+<h2 id="some-of-my-favourites">Some of my favourites</h2>
+<article class="paper" id="fav-possible-role-of-climate-in-the-collapse-of-classic-maya-civ">
+<h3><a href="https://doi.org/10.1038/375391a0">Possible role of climate in the collapse of Classic Maya civilization</a></h3>
+<p class="post-meta">Hodell et al. (1995), Nature</p>
+</article>
+<article class="paper" id="fav-deterministic-nonperiodic-flow">
+<h3><a href="https://journals.ametsoc.org/view/journals/atsc/20/2/1520-0469_1963_020_0130_dnf_2_0_co_2.xml">Deterministic Nonperiodic Flow</a></h3>
+<p class="post-meta">Lorenz (1963), Journal of the Atmospheric Sciences</p>
+</article>
+<article class="paper" id="fav-a-threshold-selection-method-from-gray-level-histograms">
+<h3><a href="https://doi.org/10.1109/TSMC.1979.4310076">A Threshold Selection Method from Gray-Level Histograms</a></h3>
+<p class="post-meta">Otsu (1979), IEEE Transactions on Systems, Man, and Cybernetics</p>
+</article>
+<article class="paper" id="fav-the-illustrated-transformer">
+<h3><a href="https://jalammar.github.io/illustrated-transformer/">The Illustrated Transformer</a></h3>
+<p class="post-meta">Alammar (2018), Blog post</p>
+</article>
+<article class="paper" id="fav-planktonic-ecosystem-models-perplexing-parameterizations-and">
+<h3><a href="https://doi.org/10.1093/plankt/fbp069">Planktonic ecosystem models: perplexing parameterizations and a failure to fail</a></h3>
+<p class="post-meta">Franks (2009), Journal of Plankton Research</p>
+</article>
+<article class="paper" id="fav-the-bitter-lesson">
+<h3><a href="http://www.incompleteideas.net/IncIdeas/BitterLesson.html">The Bitter Lesson</a></h3>
+<p class="post-meta">Sutton (2019), Incomplete Ideas</p>
+</article>
+<article class="paper" id="fav-programming-as-theory-building">
+<h3><a href="https://doi.org/10.1016/0165-6074(85)90032-8">Programming as Theory Building</a></h3>
+<p class="post-meta">Naur (1985), Microprocessing and Microprogramming</p>
+</article>
+</section>
+<section>
+<h2 id="ice-cores-past-climate">Ice cores &amp; past climate</h2>
+<article class="paper" id="abrupt-changes-in-biomass-burning-during-the-last-glacial-pe">
+<h3><a href="https://doi.org/10.1038/s41586-024-08363-3">Abrupt changes in biomass burning during the last glacial period</a></h3>
+<p class="post-meta">Riddell-Young et al. (2025), Nature</p>
+</article>
+<article class="paper" id="southern-ocean-drives-multidecadal-atmosperic-co2-rise-durin">
+<h3><a href="https://doi.org/10.1073/pnas.2319652121">Southern Ocean drives multidecadal atmospheric CO<sub>2</sub> rise during Heinrich Stadials</a></h3>
+<p class="post-meta">Wendt et al. (2024), PNAS</p>
+<div class="paper-notes">
+<ul>
+<li>Southern westerlies caused the co2 changes.</li>
+</ul>
+<p>Winter sea ice greater in the glacial<br />
+Summer is probably not that different</p>
+</div>
+</article>
+<article class="paper" id="high-altitude-glacier-archives-lost-due-to-climate-change-re">
+<h3><a href="https://doi.org/10.1038/s41561-023-01366-1">High-altitude glacier archives lost due to climate change-related melting</a></h3>
+<p class="post-meta">Huber et al. (2024), Nature Geoscience</p>
+<div class="paper-notes">
+<ul>
+<li>ice memory project because we're losing these stuff</li>
+<li>Isolated firn layer heats and meltwater accumulates and chemical impurities run off and destroy record</li>
+<li>Preferentially percolate through cold less dense layer in channels and then refreeze and solubilise out the impurities</li>
+</ul>
+</div>
+</article>
+<article class="paper" id="the-antarctic-ice-core-chronology-2023-aicc2023-chronologica">
+<h3><a href="https://doi.org/10.5194/cp-19-2257-2023">The Antarctic Ice Core Chronology 2023 (AICC2023) chronological framework and associated timescale for the European Project for Ice Coring in Antarctica (EPICA) Dome C ice core</a></h3>
+<p class="post-meta">Bouchet et al. (2023), Climate of the Past</p>
+<div class="paper-notes">
+<ul>
+<li>EPICA, drilled EDC which goes to 3260m. AICC2012 provides chronology to 800 kyr with +- 8000yrs at base.</li>
+<li>Uncertainty comes from \(\delta^{18}O_\mathrm{atm}\)  \(\delta O_2/N_2\)  and Total Air Content being poorly resolved and uncertainties in orbital targets.</li>
+<li>Here -&gt; new high res measures of  \(\delta^{18}O_\mathrm{atm}\)  \(\delta O_2/N_2\) and \(\delta^{15}N\) for the EDC covering 5 G-&gt; IC  transitions. New low res measures of TAC for 440-800 ka. New \(^{81}Kr\) ages.</li>
+<li>Compiled chronological/glaciological info including new orbital markers as well as accurate firn models to make new chronology.</li>
+<li>First time 3 orbital tools used together -&gt; they are consistent. Average uncertainty in 800kyr goes from  1700 -&gt; 900  yrs. New timescale is not the same as 2012.</li>
+<li>Age shifts reaching 3800 years towards older ages on MIS5,11,19. Coherent with Italian Lacustrine Successions, Dome Fuji, and Alpine Speleothems; improved by 1000-2000 years.</li>
+</ul>
+</div>
+</article>
+<article class="paper" id="a-two-fold-increase-of-phosphorus-in-alpine-ice-over-the-twe">
+<h3><a href="https://doi.org/10.1029/2023jd039236">A Two-Fold Increase of Phosphorus in Alpine Ice Over the Twentieth Century: Contributions From Dust, Primary Biogenic Emissions, Coal Burning, and Pig Iron Production</a></h3>
+<p class="post-meta">Legrand et al. (2023), JGR: Atmospheres</p>
+<div class="paper-notes">
+<p>PI sources, 2/3 PBAP, 1/3 diust<br />
+20th centruy coal burning and pig iron<br />
+Post 1950s enhanced dust and more biomass land use<br />
+reduced uncertainties.</p>
+</div>
+</article>
+<article class="paper" id="antarctic-surface-temperature-and-elevation-during-the-last-">
+<h3><a href="https://doi.org/10.1126/science.abd2897">Antarctic surface temperature and elevation during the Last Glacial Maximum</a></h3>
+<p class="post-meta">Buizert et al. (2021), Science</p>
+<div class="paper-notes">
+<p>Water stable isotopes are used but hard to calibrate esp in EA. Magnitude and spatial pattern of LGM surface cooling using boreholes and firn properties.</p>
+<p>WA sites cooled 10C relative to pre-industrial period. EA show a range from 4 to 7C cooling, -&gt; fits with GCMs if topography included, bu tless than the values from water-stable isotopes to modern spatial gradient -&gt; altering the temperature inversion during the glacial fixes this</p>
+</div>
+</article>
+<article class="paper" id="global-ocean-heat-content-in-the-last-interglacial">
+<h3><a href="https://doi.org/10.1038/s41561-019-0498-0">Global ocean heat content in the Last Interglacial</a></h3>
+<p class="post-meta">Shackleton et al. (2020), Nature Geoscience</p>
+<div class="paper-notes">
+<ul>
+<li>LIG (129-116ka) was one of the warmest time in the past 800,000 years, and the most recent time w/ higher sea level -&gt; timing and magnitude of this varies, and mass gain vs seawater expansion is uncertain.</li>
+<li>Using noble gas measurements MOT record for LIG.</li>
+<li>MOT 1.1 +- 0.3 C warmer at the end of penultimate deglaciation (129ka), which resulted in 0.7 +- 0.3m of thermosteric sea-level rise</li>
+</ul>
+</div>
+</article>
+<article class="paper" id="two-million-year-old-snapshots-of-atmospheric-gases-from-ant">
+<h3><a href="https://doi.org/10.1038/s41586-019-1692-3">Two-million-year-old snapshots of atmospheric gases from Antarctic ice</a></h3>
+<p class="post-meta">Yan et al. (2019), Nature</p>
+<div class="paper-notes">
+<p>Over 800ka, 100k world. Ice cores and sediment have shown that CO2, temp antarctica, deep ocean temp and global ice volume correlated strongly.</p>
+<p>Between 2.8 and 1.2 Ma, glacial cycles were shorter (40k world). Proxy data shows the variation of Co2 in 40k was lower. Do not ahve direct atmospheric observations here.</p>
+<p>Using blue ice (stratigraphically discontinous) of age 2Ma. Concentrations of CO2 and CH4 have been altered by respiration; but younger samples are pristine. These extend direct observations of atmospheric carbon dioxide, methane and Antarctic temperature into the 40k world;</p>
+<p>All climate properties up to 800ka fall into 100k world record envelopes; however the lowest measured values from into the 40k world are well above the values from the past 800k years - results confirm that the amplitude of variations in greenhouse gases was reduced in 40k, and teh transition was accompanied in a decline in min CO2</p>
+</div>
+</article>
+<article class="paper" id="mean-global-ocean-temperatures-during-the-last-glacial-trans">
+<h3><a href="https://doi.org/10.1038/nature25152">Mean global ocean temperatures during the last glacial transition</a></h3>
+<p class="post-meta">Bereiter et al. (2018), Nature</p>
+<div class="paper-notes">
+<ul>
+<li>Long term response to climate of ocean is poorly constrained by lack of observations and good reconstructions.</li>
+<li>Most anthropogenic heat has been taken by up ocean so far, but will this continue?</li>
+<li>Ice core noble gases -&gt; Mean Global Ocean Temp \(\uparrow 2.57 \pm 0.24\degree\) over the last glacial transition (20-&gt;10ka).</li>
+<li>Unprecedented precession and resolution for the integrated ocean (previous reconstructions are depth, region, organism and season specific).</li>
+<li>Mean Global Ocean Temp is correlated with Antarctic temperature and no lead or lag for CO2.</li>
+<li>Confirms the important role of SH climate in global climate trends?</li>
+<li>New Enigmatic 700 year warming during Younger Dryas (12ka). surpasses estimates of modern heating.</li>
+</ul>
+</div>
+</article>
+<article class="paper" id="amoc-and-aim-events">
+<h3><a href="https://doi.org/10.1126/sciadv.1600446">State dependence of climatic instability over the past 720,000 years from Antarctic ice cores and climate modeling</a></h3>
+<p class="post-meta">Dome Fuji Ice Core Project Members (2017), Science Advances</p>
+<div class="paper-notes">
+<ul>
+<li>Ice core data is consistent with AMOC oscillation</li>
+<li>Weak forcing/ice sheets and AMOC</li>
+<li>Freshwater flux affects AMOC.</li>
+</ul>
+</div>
+</article>
+<article class="paper" id="precise-interpolar-phasing-of-abrupt-climate-change">
+<h3><a href="https://doi.org/10.1038/nature14401">Precise interpolar phasing of abrupt climate change during the last ice age</a></h3>
+<p class="post-meta">WAIS Divide Project Members (2015), Nature</p>
+<div class="paper-notes">
+<ul>
+<li>Antarctica cools 218 years after Greenland warms, and 208 years after for cooling in the opposite direction.</li>
+<li>Probably an oceanic mechanism because atmosphere would be faster.</li>
+</ul>
+</div>
+</article>
+<article class="paper" id="greenland-temperature-response-to-climate-forcing-during-the">
+<h3><a href="https://doi.org/10.1126/science.1254961">Greenland temperature response to climate forcing during the last deglaciation</a></h3>
+<p class="post-meta">Buizert et al. (2014), Science</p>
+<div class="paper-notes">
+<p>Greenland ice core water isotopes are useful. But aren't great for doing spatial temp. So let's couple with a climate model.</p>
+<p>Contrary to the traditional interpretation, younger dryas 4.5 +-2c warmer than the old dryas. due to inc co2 forcing and insolation.</p>
+<p>Magnitude of abrubt changes is larger in central than NW greenland; NA origin of temperatures. Simulated seasonality trac AMOC strength- abrupt climate change comes from the winter</p>
+</div>
+</article>
+</section>
+<section>
+<h2 id="antarctica">Antarctica</h2>
+<article class="paper" id="mass-loss-from-thwaites-glacier-continues-even-without-ocean">
+<h3><a href="https://doi.org/10.1029/2026GL122843">Mass Loss From Thwaites Glacier Continues Even Without Ocean Melting</a></h3>
+<p class="post-meta">Williams et al. (2026), Geophysical Research Letters</p>
+<div class="paper-notes">
+<p>By removing ocean-led melting from 3 models, some of the current retreat in Thwaites Glacier (TG) is attributed to historic change. Pine Island Glacier (PIG) instead recovers without modern ocean heating.</p>
+</div>
+</article>
+<article class="paper" id="continental-breakup-driven-uplift-instigated-east-antarctic-">
+<h3><a href="https://doi.org/10.1126/science.adz6758">Continental breakup–driven uplift instigated East Antarctic Ice Sheet formation</a></h3>
+<p class="post-meta">Gernon et al. (2026), Science</p>
+<div class="paper-notes">
+<p>Plate rifting in the Jurassic (160Ma) could have caused the East Antarctic Ice Sheet to form in the Eocene (34 Ma). Tectonic motion made high landscapes to form ice!</p>
+</div>
+</article>
+<article class="paper" id="first-evidence-of-nanoplastics-in-antarctica-soil">
+<h3><a href="https://doi.org/10.1038/s41598-026-60433-w">First evidence of nanoplastics in Antarctica soil</a></h3>
+<p class="post-meta">Le et al. (2026), Scientific Reports</p>
+<div class="paper-notes">
+<p>Soil samples from McMurdo Dry Valleys show first evidence of nanoplastics, likely deposited (in part) from long range atmospheric transport. Antarctica is not exempt from plastic pollution elsewhere!</p>
+</div>
+</article>
+<article class="paper" id="abrupt-holocene-ice-loss-due-to-thinning-and-ungrounding-in-">
+<h3><a href="https://doi.org/10.1038/s41561-024-01375-8">Abrupt Holocene ice loss due to thinning and ungrounding in the Weddell Sea Embayment</a></h3>
+<p class="post-meta">Grieman et al. (2024), Nature Geoscience</p>
+<div class="paper-notes">
+<ul>
+<li>Direct ice core evidence without extensive calving</li>
+<li>Ice core data constrains models which suggests ice loss during the early Holocene.</li>
+<li>Proposed ungrounding 8.2ka -&gt; retreat in 7.7 ka and 7.3 ka to near current position without affecting elevation.</li>
+</ul>
+</div>
+</article>
+<article class="paper" id="unavoidable-future-increase-in-west-antarctic-ice-shelf-melt">
+<h3><a href="https://doi.org/10.1038/s41558-023-01818-x">Unavoidable future increase in West Antarctic ice-shelf melting over the twenty-first century</a></h3>
+<p class="post-meta">Naughten et al. (2023), Nature Climate Change</p>
+<div class="paper-notes">
+<ul>
+<li>Ocean driven melting in ASE dominates sea leve rise contribution</li>
+<li>Future projections suring regional model</li>
+<li>Rapid warming at triple historical rate is likely committed over the twenty-first century.</li>
+<li>With internal variabilty, there's not a difference between mid range and ambitious targets</li>
+<li>WAIS is a bit fucked.</li>
+</ul>
+</div>
+</article>
+<article class="paper" id="genomic-evidence-for-west-antarctic-ice-sheetcollapse-during">
+<h3><a href="https://doi.org/10.1126/science.ade0664">Genomic evidence for West Antarctic Ice Sheet collapse during the Last Interglacial</a></h3>
+<p class="post-meta">Lau et al. (2023), Science</p>
+</article>
+<article class="paper" id="four-decades-of-antarctic-ice-sheet-mass-balance-from-1979-2">
+<h3><a href="https://doi.org/10.1073/pnas.1812883116">Four decades of Antarctic Ice Sheet mass balance from 1979–2017</a></h3>
+<p class="post-meta">Rignot et al. (2019), PNAS</p>
+<div class="paper-notes">
+<ul>
+<li>Grounding line discharge calculated of 176 basins from 1979 to  2017.</li>
+<li>Ice sheet balance from surface mass balance.</li>
+<li>Mass loss increased from \(40\pm 9 \mathrm {Gt/y}\) in 1979-90 to \(50\pm14\mathrm{Gt/y}\) 89-2000, 166+- 18 1999-2009 and 252 +- 26 Gt/y 2009-2017</li>
+<li>In 2009-2017, Mass loss dominated by Amundsen/Bellingshausen Seas (159+- 8Gt/y), Wilkes Land (51 +-13) and West and NE Peninsula (42+-5)</li>
+<li>Sea level rise contribution 3.6mm+-0.5 per decade. 14.0+- 2 by 1979, including 6.9 +- 0.6 from WA and 4.4 +- 0.9 from EA, and 2.5+-0.4 Peninsula</li>
+<li>Mass Loss happens where warm salty subsurface CDW (circumpolar DW) -&gt; polar westerlies pushes CDW towards Antarctica.</li>
+</ul>
+</div>
+</article>
+<article class="paper" id="contribution-of-antarctica-to-past-and-future-sea-level-rise">
+<h3><a href="https://doi.org/10.1038/nature17145">Contribution of Antarctica to past and future sea-level rise</a></h3>
+<p class="post-meta">DeConto &amp; Pollard (2016), Nature</p>
+<div class="paper-notes">
+<p>Polar temperatures have been only slightly warmer than today over past n million years, but 6-9 metres of sea level as recently as the last interglacial (130ka). Higher during the Pliocene (3ma). Antarctic ice sheet is primary contributor -&gt; possible future vulnerability.</p>
+<p>Model couples ice sheet+climate, specifically warming + hydrofracturing of buttressing ice shelves and structural collapse of marine-terminating ice cliffs. Calibrated against past sea-level and applied to GHG.</p>
+<p>1m by 2100 and 15m by 2500 in BAU scenario. Atmospheric warming will become the driver of ice loss and ocean warming will delay recovery! (uh oh)</p>
+</div>
+</article>
+</section>
+<section>
+<h2 id="amoc-ocean-circulation-tipping-points">AMOC, ocean circulation &amp; tipping points</h2>
+<article class="paper" id="climate-tipping-point-interactions-and-cascades-review">
+<h3><a href="https://doi.org/10.5194/esd-15-41-2024">Climate tipping point interactions and cascades: a review</a></h3>
+<p class="post-meta">Wunderling et al. (2024), Earth System Dynamics</p>
+<div class="paper-notes">
+<ul>
+<li>Climate tipping points exist. (e.g. Greenland, AMOC, Permafrost, Monsoons, Amazon)</li>
+<li>Interactings between poorly understood. (stabilisation/induction)</li>
+<li>Map out the lite.</li>
+<li>Many interactions destabilising.</li>
+<li>1.5-2 on centennial to millenial timescales or on shorter if warming goes greater than 2. High levels of warming cascades may include AMOC or amazon.</li>
+<li>4 strategies: Observation, Modelling, Computational, Expert Knowledge.</li>
+</ul>
+</div>
+</article>
+<article class="paper" id="warning-of-a-forthcoming-collapse-of-the-amoc">
+<h3><a href="https://doi.org/10.1038/s41467-023-39810-w">Warning of a forthcoming collapse of the Atlantic meridional overturning circulation</a></h3>
+<p class="post-meta">Ditlevsen &amp; Ditlevsen (2023), Nature Communications</p>
+<div class="paper-notes">
+<ul>
+<li>AMOC is a major tipping point in the climate system.</li>
+<li>Weakening recently. IPCC CMIP6 suggests unlikely collapse in 21st century.</li>
+<li>Tipping is a growing concern.</li>
+<li>Predictions based on observations rely on early warning signals (variance + autocorrelation); which have been reported.</li>
+<li>Statistical on this -&gt; mid century collapse under the current scenario.</li>
+</ul>
+</div>
+</article>
+<article class="paper" id="atmospheric-co2-control-of-spontaneous-millenial-scale-ice-a">
+<h3><a href="https://doi.org/10.1038/s41561-022-00920-7">Atmospheric CO<sub>2</sub> control of spontaneous millennial-scale ice age climate oscillations</a></h3>
+<p class="post-meta">Vettoretti et al. (2022), Nature Geoscience</p>
+<div class="paper-notes">
+<ul>
+<li>LG millenial scale varability went through stadial and interstadials.</li>
+<li>Simulations to show spontaneous oscillations within (190-225ppm).</li>
+<li>Outside this CO2 window, quasi stable states with infrequent abrupt noise transistions.</li>
+<li>Time between transitions is governed by temperoal variations in ocean, atmo, sea ice. Co2 acting as a control on the relative rate of the internal forcing and feedback in the system.</li>
+<li>Model maps to a slow-fast dynamical systems model -&gt; fixed point of the system transitions into oscillatory through loss of stability at 2 window boundaries.</li>
+<li>Deterministic component modified by an internal oscillation stochasticity.</li>
+<li>Internal stochastic oscillator tracking atmospheric CO2 level.</li>
+</ul>
+</div>
+</article>
+<article class="paper" id="natural-variability-has-dominated-amoc-since-1900">
+<h3><a href="https://doi.org/10.1038/s41558-022-01342-4">Natural variability has dominated Atlantic Meridional Overturning Circulation since 1900</a></h3>
+<p class="post-meta">Latif et al. (2022), Nature Climate Change</p>
+<div class="paper-notes">
+<ul>
+<li>Slowing of the AMOC debate. SST cooling in NA despite widespread ocean warming.</li>
+<li>SST influenced by AMOC on decadal and beyond scales.</li>
+<li>Local cooling could reflect AMOC slowing.</li>
+<li>Atlantic SST shows natural varaibility since 1900. The post 1980 decrease is within the error of the variability.</li>
+</ul>
+</div>
+</article>
+<article class="paper" id="anomalously-weak-labrador-sea-convection-and-atlantic-overtu">
+<h3><a href="https://doi.org/10.1038/s41586-018-0007-4">Anomalously weak Labrador Sea convection and Atlantic overturning during the past 150 years</a></h3>
+<p class="post-meta">Thornalley et al. (2018), Nature</p>
+<div class="paper-notes">
+<ul>
+<li>AMOC is important.</li>
+<li>Weakening over recent years (decadal scale varability in Labrador sea), but maybe there's a long term persepctive.</li>
+<li>Since end of LIA (1850), it's been weak compared to past 1500 years. Either abrupt of gradual?</li>
+<li>Ambiguity probably from non-AMOC influences. Enhanced flux from LIA (thick ice melted which weakened Lab and AMOC).</li>
+<li>Hysteresis or 20th century Greenland melt.</li>
+<li>Recent variability is in an atypical weak state.</li>
+</ul>
+</div>
+</article>
+<article class="paper" id="north-atlantic-variability-and-its-links-to-european-climate">
+<h3><a href="https://doi.org/10.1038/s41467-017-01884-8">North Atlantic variability and its links to European climate over the last 3000 years</a></h3>
+<p class="post-meta">Moffa-Sánchez &amp; Hall (2017), Nature Communications</p>
+<div class="paper-notes">
+<ul>
+<li>Subpolar North Atlantic a key location for Earth's climate system.</li>
+<li>Labrador sea does deep water formation w/ intense air-sea heat exchange.</li>
+<li>Process modulates oceanic northward heat transport.</li>
+<li>Recent studies reveal decadal variability.</li>
+<li>Longer term history unclear</li>
+<li>Decadal resolved proxies -&gt; weakened Labrador sea water formation and gyre links to cold periods.</li>
+<li>Increased southward flow of Arctic water module European climate</li>
+</ul>
+</div>
+</article>
+<article class="paper" id="arctic-ocean-circulation-processes-and-water-masses">
+<h3><a href="https://doi.org/10.1016/j.pocean.2013.11.006">Arctic Ocean circulation, processes and water masses: A description of observations and ideas with focus on the period prior to the International Polar Year 2007–2009</a></h3>
+<p class="post-meta">Rudels (2015), Progress in Oceanography</p>
+<div class="paper-notes">
+<ul>
+<li>Evolving knowledge of the Arctic.</li>
+<li>Changes in Artcic Ocean</li>
+<li>4 main openings (Fram Strait, Barents Sea, Bering Strait, Canadian Arctic Archipelago)</li>
+</ul>
+</div>
+</article>
+</section>
+<section>
+<h2 id="ocean-biogeochemistry-plankton">Ocean biogeochemistry &amp; plankton</h2>
+<article class="paper" id="global-analysis-of-ocean-phytoplankton-nutrient-limitation-r">
+<h3><a href="https://doi.org/10.1038/s41467-023-40774-0">Global analysis of ocean phytoplankton nutrient limitation reveals high prevalence of co-limitation</a></h3>
+<p class="post-meta">Browning &amp; Moore (2023), Nature Communications</p>
+<div class="paper-notes">
+<ul>
+<li>Nutrient availabilty limits phytoplankton growth through much of the global ocean;</li>
+<li>Experimental data -&gt; three limitation regimes (N in the subtropical gyres, summertime arctic, Fe in upwelling regions. Both colimiting in between. Mn colimiting with Fe in SO, and \(PO4^{3-}\) and Co serially in some areas)</li>
+<li>Overall increasing the number of different nutrients works wherever.</li>
+<li>SW nutrient concentration and biomarkers agreed with experiments.</li>
+</ul>
+<p>Mn concentrations close to shelf sediments. Low in deep waters</p>
+</div>
+</article>
+<article class="paper" id="process-controlling-iron-manganese-regulation-of-the-so-biol">
+<h3><a href="https://doi.org/10.1098/rsta.2022.0065">Process controlling iron–manganese regulation of the Southern Ocean biological carbon pump</a></h3>
+<p class="post-meta">Anugerahanti &amp; Tagliabue (2023), Phil. Trans. R. Soc. A</p>
+<div class="paper-notes">
+<ul>
+<li>iron (Fe) is a key limiting nutrient</li>
+<li>in the SO other nutrients not considered.</li>
+<li>Mn is essential (not included in ocean models and interaction w/ Fe is lacking)</li>
+<li>SO both are strongly depleted.</li>
+<li>How stress associated with different functional types.</li>
+<li>SO adaptations to prevailing low Fe are of major significance.</li>
+<li>Other traits such as oxidative stress might be more important</li>
+</ul>
+</div>
+</article>
+<article class="paper" id="southern-ocean-iron-limitation-of-primary-production-between">
+<h3><a href="https://doi.org/10.3390/jmse11020272">Southern Ocean Iron Limitation of Primary Production between Past Knowledge and Future Projections</a></h3>
+<p class="post-meta">Bazzani et al. (2023), Journal of Marine Science and Engineering</p>
+<div class="paper-notes">
+<ul>
+<li>Primary production in the SO depends on phytoplankton. Reported to be Fe limiting.</li>
+<li>Review summarise the whole thing.</li>
+<li>Extensive local and seasonal variation in iron availability.</li>
+<li>Colimitation is a thing (with abiotic stuff)</li>
+<li>Climate change is happening -&gt; effect unclear? could modify iron supply.</li>
+<li>Existing projections point towards a relief of stress on phytoplankton.</li>
+<li>The interactions are understudied.</li>
+</ul>
+</div>
+</article>
+<article class="paper" id="is-ocean-acidification-really-a-threat-to-marine-calcifiers">
+<h3><a href="https://doi.org/10.1002/smll.202107407">Is Ocean Acidification Really a Threat to Marine Calcifiers? A Systematic Review and Meta-Analysis of 980+ Studies Spanning Two Decades</a></h3>
+<p class="post-meta">Leung et al. (2022), Small</p>
+<div class="paper-notes">
+<ul>
+<li>Echnioderms, crustaceans and cephalopods can deal with the 7.8 pH ocean in 2100; coccolithophores, algae and corals can't.</li>
+<li>Adults less sensitive than larvae.</li>
+<li>Overall 70% of growth observations are non-negative; calcifiers can adapt.</li>
+<li>Phenotypical plasticity (individuals changing features), trangenerational plasticity (parents conditions influence child's features), food availability or species interactions may be mechanisms.</li>
+<li><strong>Less bad than thought; don't assume it's negative!</strong></li>
+</ul>
+</div>
+</article>
+<article class="paper" id="calcium-carbonate-dissolution-patterns-in-the-ocean">
+<h3><a href="https://doi.org/10.1038/s41561-021-00743-y">Calcium carbonate dissolution patterns in the ocean</a></h3>
+<p class="post-meta">Sulpis et al. (2021), Nature Geoscience</p>
+<div class="paper-notes">
+<ul>
+<li>
+<p>Carbonate is common.</p>
+</li>
+<li>
+<p>Settling happens</p>
+</li>
+<li>
+<p>Dissolution buffers</p>
+</li>
+<li>
+<p>Vertical and regional magnitude uncertain.<br />
+Using seawater chem and age data, get CaCO3 dissolution rate in major oceanic regions, providing profiles of settle flux.</p>
+</li>
+<li>
+<p>global CaCO3 export at 300m depth is 76+-12Tmol yr, of which 36+-8 Tmol dissolves<br />
+Dissolution happens in two zones.</p>
+</li>
+<li>
+<p>Shallow, where metabolic CO2 release and high mg CaCo3 dominates dissolution,</p>
+</li>
+<li>
+<p>Deep where increases solubility governs<br />
+Based on sinking fluxes, higher transfer efficiency from surface to seafloor in high productivity, upwelling zones than oligotropic (?) systems.</p>
+</li>
+</ul>
+<p>Implications for assessment of future acidification as well as palaeorecord interpretations - surface systems control dissolution!</p>
+</div>
+</article>
+<article class="paper" id="sinking-flux-of-particulate-organic-matter-in-the-oceans">
+<h3><a href="https://doi.org/10.1038/s41598-020-60424-5">Sinking flux of particulate organic matter in the oceans: Sensitivity to particle characteristics</a></h3>
+<p class="post-meta">Omand et al. (2020), Scientific Reports</p>
+<div class="paper-notes">
+<ul>
+<li>Sinking of organic particles produced in the upper ocean forms part of the bio pump</li>
+<li>impact on sequestration + nutruents in mesopelagic.</li>
+<li>Rain undergo remineralisation by bacteria, leading to sinking flux attentuation with depth.</li>
+<li>Model for the mass flux by  arange of particles.</li>
+<li>No Martin Curve -&gt; instead different particle size.</li>
+<li>Explore sensitivity of the shape of the flux vs depth profile to reminrealisation function; particle density; size disturbtion and stratification</li>
+<li>neither power law nor exponential is a good fit</li>
+<li>profile also sensitive to time history of source</li>
+<li>surface particle size distro over three days representing a bloom results in pulese in hte mass flux -&gt; models to help global carbon cycle.</li>
+</ul>
+</div>
+</article>
+<article class="paper" id="planktonic-ecosystem-models-failure-to-fail">
+<h3><a href="https://doi.org/10.1093/plankt/fbp069">Planktonic ecosystem models: perplexing parameterizations and a failure to fail</a></h3>
+<p class="post-meta">Franks (2009), Journal of Plankton Research</p>
+</article>
+<article class="paper" id="npz-models-of-plankton-dynamics">
+<h3><a href="https://doi.org/10.1023/A:1015874028196">NPZ Models of Plankton Dynamics: Their Construction, Coupling to Physics, and Application</a></h3>
+<p class="post-meta">Franks (2002), Journal of Oceanography</p>
+</article>
+<article class="paper" id="a-model-of-annual-plankton-cycles">
+<h3>A Model of Annual Plankton Cycles</h3>
+<p class="post-meta">Evans &amp; Parslow (1985), Biological Oceanography</p>
+</article>
+</section>
+<section>
+<h2 id="climate-the-classic-maya">Climate &amp; the Classic Maya</h2>
+<article class="paper" id="quantification-of-drought-during-the-collapse-of-the-classic">
+<h3><a href="https://doi.org/10.1126/science.aas9871">Quantification of drought during the collapse of the classic Maya civilization</a></h3>
+<p class="post-meta">Evans et al. (2018), Science</p>
+<div class="paper-notes">
+<ul>
+<li>Demise of lowland classical Maya civilsation during the Terminal Classic Period (800-1000 CE) past climate affected society.</li>
+<li>Magnitude of hydrologic change is hard! Qualitative and indirect proxies.</li>
+<li>We reconstructed using water isotopes of gypsum.</li>
+<li>Triple O and H isotope data provide a measure of lake hydrology.</li>
+<li>Annual precipitation decreased between 41 and 54% with up to 70% peak reduction. relative humidiity declined by 2 to 7% compared to presend day.</li>
+</ul>
+</div>
+</article>
+<article class="paper" id="quantification-of-soil-erosion-rates-related-to-ancient-maya">
+<h3><a href="https://doi.org/10.1130/G23834A.1">Quantification of soil erosion rates related to ancient Maya deforestation</a></h3>
+<p class="post-meta">Anselmetti et al. (2007), Geology</p>
+<div class="paper-notes">
+<ul>
+<li>Seismic + sediment data to quantify soil erosion for 6000 yrs.</li>
+<li>Region affected by Maya use from before ca. 1000 BC -&gt; 900 AD.</li>
+<li>Deposited Maya Clay (7m thick) that contrasts with the organic-rich gyttja deposited before and after Maya occupation.</li>
+<li>Greates soil loss (1000t/km^2/yr) occured in the Middle and Late Pre-classic periods (700-250). Low Maya population densities.</li>
+<li>During max population in the Late Classic Period (A.D. 550-830 indicates a decoupling between human population density and soil erosion rate.</li>
+<li>Most rapid soil loss occured early!</li>
+</ul>
+</div>
+</article>
+<article class="paper" id="possible-role-of-climate-in-the-collapse-of-classic-maya-civ">
+<h3><a href="https://doi.org/10.1038/375391a0">Possible role of climate in the collapse of Classic Maya civilization</a></h3>
+<p class="post-meta">Hodell et al. (1995), Nature</p>
+<div class="paper-notes">
+<ul>
+<li>Maya developed around 3000 years ago in Mesoamerica. Flourished during Classic Period.</li>
+<li>Collapsed around 750-900.</li>
+<li>Speculated that climate change may have played a part in this collapse.</li>
+<li>Efforts to reconstruct the last three millenia using pollen and palynomorphs are debatable -</li>
+<li>deforestation has altered regional vegetation, hard to distinguish natural changes.</li>
+<li>Oxygen isotope and sediment composition in a 4.9m sediment core from Lake Chichancanab</li>
+<li>Continous record of Holocen change for the central Yucatan (800-1000) was the driest of the middle to late Holocene.</li>
+<li>Maya deterioration.</li>
+</ul>
+</div>
+</article>
+</section>
+<section>
+<h2 id="sediment-cores">Sediment cores</h2>
+<article class="paper" id="the-paleochrono-1-1-probabilistic-model-to-derive-a-common-a">
+<h3><a href="https://doi.org/10.5194/gmd-17-8735-2024">The Paleochrono-1.1 probabilistic model to derive a common age model for several paleoclimatic sites using absolute and relative dating constraints</a></h3>
+<p class="post-meta">Parrenin et al. (2024), Geoscientific Model Development</p>
+</article>
+<article class="paper" id="iberian-margin-surface-ocean-cooling-led-freshening-during-m">
+<h3><a href="https://doi.org/10.1038/s41467-023-41142-8">Iberian Margin surface ocean cooling led freshening during Marine Isotope Stage 6 abrupt cooling events</a></h3>
+<p class="post-meta">Zhang et al. (2023), Nature Communications</p>
+</article>
+<article class="paper" id="evaluating-color-parameters-calculated-from-digital-photogra">
+<h3><a href="https://doi.org/10.1016/j.sedgeo.2022.106281">Evaluating color parameters calculated from digital photographs of sediment cores as a tool in paleoenvironmental reconstruction—a case study using IODP Site U1502 from the South China Sea</a></h3>
+<p class="post-meta">Wu et al. (2022), Sedimentary Geology</p>
+</article>
+<article class="paper" id="what-can-we-learn-from-x-ray-fluorescence-core-scanning-data">
+<h3><a href="https://doi.org/10.1029/2019GC008414">What can we learn from X-ray fluorescence core scanning data? A paleomonsoon case study</a></h3>
+<p class="post-meta">Gebregiorgis et al. (2020), Geochemistry, Geophysics, Geosystems</p>
+</article>
+<article class="paper" id="high-resolution-image-treatment-in-ichnological-core-analysi">
+<h3><a href="https://doi.org/10.1016/j.earscirev.2017.11.020">High-resolution image treatment in ichnological core analysis: Initial steps, advances and prospects</a></h3>
+<p class="post-meta">Dorador &amp; Rodríguez-Tovar (2018), Earth-Science Reviews</p>
+</article>
+<article class="paper" id="fazekas-2017">
+<h3><a href="https://doi.org/10.1109/ICITEED.2017.8250490">Segmentation of coring images using fully convolutional neural networks</a></h3>
+<p class="post-meta">Fazekas et al. (2017), ICITEE 2017</p>
+<div class="paper-notes">
+<ul>
+<li>Removal of coring artifacts (e.g drilling disturbance).</li>
+<li>Using FCNs to segment these out.</li>
+<li>Not incredible, but proof of concept. Future tuning and training could get full removal.</li>
+</ul>
+<div class="callout callout-example"><div class="callout-title">Disturbances</div>
+<ul>
+<li>Dropstones (erratics)</li>
+<li>Bioturbation</li>
+<li>Diagenetic Metal Oxides, Hydroxides, Sulfides (e.g. pyritisation)</li>
+<li>Coring</li>
+</ul>
+</div>
+</div>
+</article>
+<article class="paper" id="high-resolution-digital-image-treatment-to-color-analysis-on">
+<h3><a href="https://doi.org/10.1016/j.margeo.2016.02.005">High resolution digital image treatment to color analysis on cores from IODP Expedition 339: Approaching lithologic features and bioturbational influence</a></h3>
+<p class="post-meta">Dorador &amp; Rodríguez-Tovar (2016), Marine Geology</p>
+</article>
+<article class="paper" id="a-reference-time-scale-for-site-u1385-shackleton-site-on-the">
+<h3><a href="https://doi.org/10.1016/j.gloplacha.2015.07.002">A reference time scale for Site U1385 (Shackleton Site) on the SW Iberian Margin</a></h3>
+<p class="post-meta">Hodell et al. (2015), Global and Planetary Change</p>
+</article>
+<article class="paper" id="quantitative-estimation-of-bioturbation-based-on-digital-ima">
+<h3><a href="https://doi.org/10.1016/j.margeo.2014.01.003">Quantitative estimation of bioturbation based on digital image analysis</a></h3>
+<p class="post-meta">Dorador &amp; Rodríguez-Tovar (2014), Marine Geology</p>
+</article>
+<article class="paper" id="ichnological-analysis-of-pleistocene-sediments-from-the-iodp">
+<h3><a href="https://doi.org/10.1016/j.palaeo.2014.04.027">Ichnological analysis of Pleistocene sediments from the IODP Site U1385 “Shackleton Site” on the Iberian margin: Approaching paleoenvironmental conditions</a></h3>
+<p class="post-meta">Rodríguez-Tovar &amp; Dorador (2014), Palaeogeography, Palaeoclimatology, Palaeoecology</p>
+</article>
+<article class="paper" id="response-of-iberian-margin-sediments-to-orbital-and-suborbit">
+<h3><a href="https://doi.org/10.1002/palo.20017">Response of Iberian Margin sediments to orbital and suborbital forcing over the past 420 ka</a></h3>
+<p class="post-meta">Hodell et al. (2013), Paleoceanography</p>
+</article>
+<article class="paper" id="primary-productivity-variability-on-the-atlantic-iberian-mar">
+<h3><a href="https://doi.org/10.1029/2008PA001709">Primary productivity variability on the Atlantic Iberian Margin over the last 70,000 years: Evidence from coccolithophores and fossil organic compounds</a></h3>
+<p class="post-meta">Incarbona et al. (2010), Paleoceanography</p>
+</article>
+<article class="paper" id="the-effect-of-precession-induced-changes-in-the-mediterranea">
+<h3><a href="https://doi.org/10.1016/j.jmarsys.2007.01.006">The effect of precession-induced changes in the Mediterranean freshwater budget on circulation at shallow and intermediate depth</a></h3>
+<p class="post-meta">Meijer &amp; Tuenter (2007), Journal of Marine Systems</p>
+</article>
+<article class="paper" id="sediment-colour-analysis-from-digital-images-and-correlation">
+<h3><a href="https://doi.org/10.1144/GSL.SP.2006.267.01.08">Sediment colour analysis from digital images and correlation with sediment composition</a></h3>
+<p class="post-meta">Nederbragt et al. (2006), Geological Society Special Publication</p>
+</article>
+<article class="paper" id="storminess-control-over-african-dust-input-to-the-moroccan-a">
+<h3><a href="https://doi.org/10.1016/S0031-0182(01)00466-7">Storminess control over African dust input to the Moroccan Atlantic margin (NW Africa) at the time of maxima boreal summer insolation: a record of the last 220 kyr</a></h3>
+<p class="post-meta">Bozzano et al. (2002), Palaeogeography, Palaeoclimatology, Palaeoecology</p>
+</article>
+<article class="paper" id="paleoceanographic-significance-of-sediment-color-on-western-">
+<h3><a href="https://doi.org/10.1016/S0025-3227(02)00321-3">Paleoceanographic significance of sediment color on western North Atlantic drifts: I. Origin of color</a></h3>
+<p class="post-meta">Giosan et al. (2002), Marine Geology</p>
+</article>
+<article class="paper" id="phase-relationships-between-millennial-scale-events-64-000-2">
+<h3>Phase relationships between millennial-scale events 64,000–24,000 years ago</h3>
+<p class="post-meta">Shackleton et al. (2000), Paleoceanography</p>
+</article>
+<article class="paper" id="implications-for-sedimentation-changes-on-the-iberian-margin">
+<h3><a href="https://doi.org/10.1016/S0012-821X(98)00265-9">Implications for sedimentation changes on the Iberian margin over the last two glacial/interglacial transitions from (230Th excess)0 systematics</a></h3>
+<p class="post-meta">Thomson et al. (1999), Earth and Planetary Science Letters</p>
+</article>
+<article class="paper" id="chapman-shackleton-1998">
+<h3><a href="https://doi.org/10.1029/98PA01067">What level of resolution is attainable in a deep-sea core? Results of a spectrophotometer study</a></h3>
+<p class="post-meta">Chapman &amp; Shackleton (1998), Paleoceanography</p>
+<div class="paper-notes">
+<ul>
+<li>Uses NEAP15K core from near the east of Iceland ridge. looks at lightness/colour changes.</li>
+<li><strong>1 cm scale</strong> climate records despite bioturbation \(\therefore\) century scale in 10 cm per kyr cores</li>
+<li>Spectrophotometers are actually good!</li>
+</ul>
+</div>
+</article>
+<article class="paper" id="visible-spectroscopy-a-rapid-method-for-determining-hematite">
+<h3><a href="https://doi.org/10.1306/D4267794-2B26-11D7-8648000102C1865D">Visible spectroscopy; a rapid method for determining hematite and goethite concentration in geological materials</a></h3>
+<p class="post-meta">Deaton &amp; Balsam (1991), Journal of Sedimentary Research</p>
+</article>
+</section>
+<section>
+<h2 id="machine-learning-image-analysis">Machine learning &amp; image analysis</h2>
+<article class="paper" id="model-card-for-openai-privacy-filter">
+<h3><a href="https://doi.org/10.48550/arXiv.2608.18274">Model Card for OpenAI Privacy Filter</a></h3>
+<p class="post-meta">de Bourcy et al. (2026), arXiv</p>
+</article>
+<article class="paper" id="novel-thresholding-method-and-convolutional-neural-network-f">
+<h3><a href="https://doi.org/10.1016/j.ndteint.2024.103067">Novel thresholding method and convolutional neural network for fiber volume content determination from 3D μCT images</a></h3>
+<p class="post-meta">Blarr et al. (2024), NDT &amp; E International</p>
+</article>
+<article class="paper" id="u-net-in-medical-image-segmentation-a-review-of-its-applicat">
+<h3><a href="https://arxiv.org/abs/2412.02242">U-Net in Medical Image Segmentation: A Review of Its Applications Across Modalities</a></h3>
+<p class="post-meta">Neha et al. (2024), arXiv</p>
+</article>
+<article class="paper" id="efficiency-in-constraint-a-comparative-analysis-review-of-fc">
+<h3><a href="https://doi.org/10.54254/2755-2721/75/20240501">Efficiency in constraint: A comparative analysis review of FCN and DeepLab models on small-scale datasets</a></h3>
+<p class="post-meta">Yang (2024), Applied and Computational Engineering</p>
+</article>
+<article class="paper" id="a-review-of-convolutional-neural-networks-in-computer-vision">
+<h3><a href="https://doi.org/10.1007/s10462-024-10721-6">A review of convolutional neural networks in computer vision</a></h3>
+<p class="post-meta">Zhao et al. (2024), Artificial Intelligence Review</p>
+</article>
+<article class="paper" id="llama-open-and-efficient-foundation-language-models">
+<h3><a href="https://doi.org/10.48550/arXiv.2302.13971">LLaMA: Open and Efficient Foundation Language Models</a></h3>
+<p class="post-meta">Touvron et al. (2023), arXiv</p>
+</article>
+<article class="paper" id="gliner-generalist-model-for-named-entity-recognition-using-b">
+<h3><a href="https://doi.org/10.48550/arXiv.2311.08526">GLiNER: Generalist Model for Named Entity Recognition using Bidirectional Transformer</a></h3>
+<p class="post-meta">Zaratiana et al. (2023), arXiv</p>
+</article>
+<article class="paper" id="segment-anything">
+<h3><a href="https://arxiv.org/abs/2304.02643">Segment Anything</a></h3>
+<p class="post-meta">Kirillov et al. (2023), arXiv</p>
+</article>
+<article class="paper" id="data-augmentation-a-comprehensive-survey-of-modern-approache">
+<h3><a href="https://doi.org/10.1016/j.array.2022.100258">Data augmentation: A comprehensive survey of modern approaches</a></h3>
+<p class="post-meta">Mumuni &amp; Mumuni (2022), Array</p>
+</article>
+<article class="paper" id="analysis-of-the-application-efficiency-of-tensorflow-and-pyt">
+<h3>Analysis of the Application Efficiency of TensorFlow and PyTorch in Convolutional Neural Network</h3>
+<p class="post-meta">Novac et al. (2022), Sensors</p>
+</article>
+<article class="paper" id="image-segmentation-using-deep-learning-a-survey">
+<h3><a href="https://arxiv.org/abs/2001.05566">Image Segmentation Using Deep Learning: A Survey</a></h3>
+<p class="post-meta">Minaee et al. (2020), arXiv</p>
+</article>
+<article class="paper" id="the-bitter-lesson">
+<h3><a href="http://www.incompleteideas.net/IncIdeas/BitterLesson.html">The Bitter Lesson</a></h3>
+<p class="post-meta">Sutton (2019), Incomplete Ideas</p>
+</article>
+<article class="paper" id="algorithm-for-finding-the-largest-inscribed-rectangle-in-pol">
+<h3><a href="https://jac.ut.ac.ir">Algorithm for finding the largest inscribed rectangle in polygon</a></h3>
+<p class="post-meta">Marzeh et al. (2019), Journal of Algorithms and Computation</p>
+</article>
+<article class="paper" id="pytorch-an-imperative-style-high-performance-deep-learning-l">
+<h3><a href="https://arxiv.org/abs/1912.01703">PyTorch: An Imperative Style, High-Performance Deep Learning Library</a></h3>
+<p class="post-meta">Paszke et al. (2019), arXiv</p>
+</article>
+<article class="paper" id="the-illustrated-transformer">
+<h3><a href="https://jalammar.github.io/illustrated-transformer/">The Illustrated Transformer</a></h3>
+<p class="post-meta">Alammar (2018), Blog post</p>
+</article>
+<article class="paper" id="bert-pre-training-of-deep-bidirectional-transformers-for-lan">
+<h3><a href="https://doi.org/10.48550/arXiv.1810.04805">BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding</a></h3>
+<p class="post-meta">Devlin et al. (2018), arXiv</p>
+</article>
+<article class="paper" id="attention-is-all-you-need">
+<h3><a href="https://doi.org/10.48550/arXiv.1706.03762">Attention Is All You Need</a></h3>
+<p class="post-meta">Vaswani et al. (2017), arXiv</p>
+</article>
+<article class="paper" id="segnet-a-deep-convolutional-encoder-decoder-architecture-for">
+<h3><a href="https://api.semanticscholar.org/CorpusID:60814714">SegNet: A Deep Convolutional Encoder-Decoder Architecture for Image Segmentation</a></h3>
+<p class="post-meta">Badrinarayanan et al. (2015), IEEE Transactions on Pattern Analysis and Machine Intelligence</p>
+</article>
+<article class="paper" id="adam-a-method-for-stochastic-optimization">
+<h3><a href="http://arxiv.org/abs/1412.6980">Adam: A Method for Stochastic Optimization</a></h3>
+<p class="post-meta">Kingma &amp; Ba (2015), ICLR 2015</p>
+</article>
+<article class="paper" id="fully-convolutional-networks-for-semantic-segmentation">
+<h3><a href="https://doi.org/10.1109/CVPR.2015.7298965">Fully convolutional networks for semantic segmentation</a></h3>
+<p class="post-meta">Long et al. (2015), CVPR 2015</p>
+</article>
+<article class="paper" id="u-net-convolutional-networks-for-biomedical-image-segmentati">
+<h3><a href="https://api.semanticscholar.org/CorpusID:3719281">U-Net: Convolutional Networks for Biomedical Image Segmentation</a></h3>
+<p class="post-meta">Ronneberger et al. (2015), arXiv</p>
+</article>
+<article class="paper" id="very-deep-convolutional-networks-for-large-scale-image-recog">
+<h3>Very Deep Convolutional Networks for Large-Scale Image Recognition</h3>
+<p class="post-meta">Simonyan &amp; Zisserman (2015), ICLR 2015</p>
+</article>
+<article class="paper" id="a-new-iterative-triclass-thresholding-technique-in-image-seg">
+<h3><a href="https://doi.org/10.1109/TIP.2014.2298981">A New Iterative Triclass Thresholding Technique in Image Segmentation</a></h3>
+<p class="post-meta">Cai et al. (2014), IEEE Transactions on Image Processing</p>
+</article>
+<article class="paper" id="cats-and-dogs">
+<h3>Cats and Dogs</h3>
+<p class="post-meta">Parkhi et al. (2012), CVPR 2012</p>
+</article>
+<article class="paper" id="in-defense-of-one-vs-all-classification">
+<h3>In Defense of One-Vs-All Classification</h3>
+<p class="post-meta">Rifkin &amp; Klautau (2004), Journal of Machine Learning Research</p>
+</article>
+<article class="paper" id="minimum-error-thresholding">
+<h3><a href="https://doi.org/10.1016/0031-3203(86)90030-0">Minimum error thresholding</a></h3>
+<p class="post-meta">Kittler &amp; Illingworth (1986), Pattern Recognition</p>
+</article>
+<article class="paper" id="a-threshold-selection-method-from-gray-level-histograms">
+<h3><a href="https://doi.org/10.1109/TSMC.1979.4310076">A Threshold Selection Method from Gray-Level Histograms</a></h3>
+<p class="post-meta">Otsu (1979), IEEE Transactions on Systems, Man, and Cybernetics</p>
+</article>
+<article class="paper" id="tude-comparative-de-la-distribution-florale-dans-une-portion">
+<h3><a href="https://doi.org/10.5169/seals-266450">Étude comparative de la distribution florale dans une portion des Alpes et du Jura</a></h3>
+<p class="post-meta">Jaccard (1901), Bulletin de la Société Vaudoise des Sciences Naturelles</p>
+</article>
+</section>
+<section>
+<h2 id="programming">Programming</h2>
+<article class="paper" id="programming-as-theory-building">
+<h3><a href="https://doi.org/10.1016/0165-6074(85)90032-8">Programming as Theory Building</a></h3>
+<p class="post-meta">Naur (1985), Microprocessing and Microprogramming</p>
+</article>
+</section>
+<section>
+<h2 id="chaos-dynamical-systems">Chaos &amp; dynamical systems</h2>
+<article class="paper" id="on-a-probabilistic-evolutionary-approach-to-ocean-modelling-">
+<h3><a href="https://doi.org/10.1016/j.ocemod.2023.102278">On a probabilistic evolutionary approach to ocean modelling: From Lorenz-63 to idealized ocean models</a></h3>
+<p class="post-meta">Shevchenko &amp; Berloff (2023), Ocean Modelling</p>
+</article>
+<article class="paper" id="compilation-of-a-coupled-hyper-chaotic-lorenz-system-based-o">
+<h3><a href="https://doi.org/10.1109/TNB.2020.3031360">Compilation of a Coupled Hyper-Chaotic Lorenz System Based on DNA Strand Displacement Reaction Network</a></h3>
+<p class="post-meta">Zou et al. (2021), IEEE Transactions on NanoBioscience</p>
+</article>
+<article class="paper" id="a-methodology-for-applying-k-nearest-neighbor-to-time-series">
+<h3><a href="https://doi.org/10.1007/s10462-017-9593-z">A methodology for applying k-nearest neighbor to time series forecasting</a></h3>
+<p class="post-meta">Martínez et al. (2019), Artificial Intelligence Review</p>
+</article>
+<article class="paper" id="the-lorenz-attractor-a-paradigm-for-chaos">
+<h3>The Lorenz attractor, a paradigm for chaos</h3>
+<p class="post-meta">Ghys (2013), Chaos: Poincaré Seminar 2010</p>
+</article>
+<article class="paper" id="uncertainty-in-weather-and-climate-prediction">
+<h3><a href="https://doi.org/10.1098/rsta.2011.0161">Uncertainty in weather and climate prediction</a></h3>
+<p class="post-meta">Slingo &amp; Palmer (2011), Phil. Trans. R. Soc. A</p>
+</article>
+<article class="paper" id="relative-kolmogorov-entropy-of-a-chaotic-system-in-the-prese">
+<h3><a href="https://doi.org/10.1142/S021812740802210X">Relative Kolmogorov entropy of a chaotic system in the presence of noise</a></h3>
+<p class="post-meta">Anishchenko &amp; Astakhov (2008), International Journal of Bifurcation and Chaos</p>
+</article>
+<article class="paper" id="some-possible-evidence-for-a-chaotic-geomagnetic-field-from-">
+<h3><a href="https://doi.org/10.1016/S0031-9201(96)03215-3">Some possible evidence for a chaotic geomagnetic field from observational data</a></h3>
+<p class="post-meta">Barraclough &amp; De Santis (1997), Physics of the Earth and Planetary Interiors</p>
+</article>
+<article class="paper" id="practical-method-for-determining-the-minimum-embedding-dimen">
+<h3><a href="https://doi.org/10.1016/S0167-2789(97)00118-8">Practical method for determining the minimum embedding dimension of a scalar time series</a></h3>
+<p class="post-meta">Cao (1997), Physica D: Nonlinear Phenomena</p>
+</article>
+<article class="paper" id="circuit-implementation-of-synchronized-chaos-with-applicatio">
+<h3><a href="https://doi.org/10.1103/PhysRevLett.71.65">Circuit implementation of synchronized chaos with applications to communications</a></h3>
+<p class="post-meta">Cuomo &amp; Oppenheim (1993), Physical Review Letters</p>
+</article>
+<article class="paper" id="calculating-the-rate-of-loss-of-information-from-chaotic-tim">
+<h3><a href="https://doi.org/10.1038/350485a0">Calculating the rate of loss of information from chaotic time series by forecasting</a></h3>
+<p class="post-meta">Wales (1991), Nature</p>
+</article>
+<article class="paper" id="the-calculation-of-lyapunov-spectra">
+<h3><a href="https://doi.org/10.1016/0167-2789(87)90076-5">The calculation of Lyapunov spectra</a></h3>
+<p class="post-meta">Greene &amp; Kim (1987), Physica D: Nonlinear Phenomena</p>
+</article>
+<article class="paper" id="random-sample-consensus-a-paradigm-for-model-fitting-with-ap">
+<h3><a href="https://doi.org/10.1145/358669.358692">Random sample consensus: a paradigm for model fitting with applications to image analysis and automated cartography</a></h3>
+<p class="post-meta">Fischler &amp; Bolles (1981), Communications of the ACM</p>
+</article>
+<article class="paper" id="detecting-strange-attractors-in-turbulence">
+<h3>Detecting strange attractors in turbulence</h3>
+<p class="post-meta">Takens (1981), Dynamical Systems and Turbulence, Warwick 1980</p>
+</article>
+<article class="paper" id="a-family-of-embedded-runge-kutta-formulae">
+<h3><a href="https://doi.org/10.1016/0771-050X(80)90013-3">A family of embedded Runge-Kutta formulae</a></h3>
+<p class="post-meta">Dormand &amp; Prince (1980), Journal of Computational and Applied Mathematics</p>
+</article>
+<article class="paper" id="an-inequality-for-the-entropy-of-differentiable-maps">
+<h3><a href="https://doi.org/10.1007/BF02584795">An inequality for the entropy of differentiable maps</a></h3>
+<p class="post-meta">Ruelle (1978), Boletim da Sociedade Brasileira de Matemática</p>
+</article>
+<article class="paper" id="deterministic-nonperiodic-flow">
+<h3><a href="https://journals.ametsoc.org/view/journals/atsc/20/2/1520-0469_1963_020_0130_dnf_2_0_co_2.xml">Deterministic Nonperiodic Flow</a></h3>
+<p class="post-meta">Lorenz (1963), Journal of the Atmospheric Sciences</p>
+</article>
+<article class="paper" id="finite-amplitude-free-convection-as-an-initial-value-problem">
+<h3><a href="https://journals.ametsoc.org/view/journals/atsc/19/4/1520-0469_1962_019_0329_fafcaa_2_0_co_2.xml">Finite Amplitude Free Convection as an Initial Value Problem—I</a></h3>
+<p class="post-meta">Saltzman (1962), Journal of the Atmospheric Sciences</p>
+</article>
+<article class="paper" id="the-qr-transformation-a-unitary-analogue-to-the-lr-transform">
+<h3><a href="https://doi.org/10.1093/comjnl/4.3.265">The QR Transformation A Unitary Analogue to the LR Transformation—Part 1</a></h3>
+<p class="post-meta">Francis (1961), The Computer Journal</p>
+</article>
+<article class="paper" id="on-the-notion-of-entropy-of-a-dynamical-system">
+<h3>On the notion of entropy of a dynamical system</h3>
+<p class="post-meta">Sinai (1959), Doklady of Russian Academy of Sciences</p>
+</article>
+<article class="paper" id="zur-theorie-der-linearen-und-nichtlinearen-integralgleichung">
+<h3><a href="https://doi.org/10.1007/BF01449770">Zur Theorie der linearen und nichtlinearen Integralgleichungen</a></h3>
+<p class="post-meta">Schmidt (1907), Mathematische Annalen</p>
+</article>
+</section>
+<section>
+<h2 id="ice-melt-stratified-fluids">Ice melt &amp; stratified fluids</h2>
+<article class="paper" id="early-aerial-expedition-photos-reveal-85-years-of-glacier-gr">
+<h3><a href="https://doi.org/10.1038/s41467-024-48886-x">Early aerial expedition photos reveal 85 years of glacier growth and stability in East Antarctica</a></h3>
+<p class="post-meta">Dømgaard et al. (2024), Nature Communications</p>
+</article>
+<article class="paper" id="closing-greenland-s-mass-balance-frontal-ablation-of-every-g">
+<h3><a href="https://doi.org/10.1029/2023GL104095">Closing Greenland&#x27;s Mass Balance: Frontal Ablation of Every Greenlandic Glacier From 2000 to 2020</a></h3>
+<p class="post-meta">Kochtitzky et al. (2023), Geophysical Research Letters</p>
+</article>
+<article class="paper" id="ice-melting-in-salty-water-layering-and-non-monotonic-depend">
+<h3><a href="https://doi.org/10.1017/jfm.2023.582">Ice melting in salty water: layering and non-monotonic dependence on the mean salinity</a></h3>
+<p class="post-meta">Yang et al. (2023), Journal of Fluid Mechanics</p>
+</article>
+<article class="paper" id="submarine-melting-of-glaciers-in-greenland-amplified-by-atmo">
+<h3><a href="https://doi.org/10.1038/s41561-022-01035-9">Submarine melting of glaciers in Greenland amplified by atmospheric warming</a></h3>
+<p class="post-meta">Slater &amp; Straneo (2022), Nature Geoscience</p>
+</article>
+<article class="paper" id="the-effect-of-submarine-melting-on-calving-from-marine-termi">
+<h3><a href="https://doi.org/10.1029/2018JF004820">The Effect of Submarine Melting on Calving From Marine Terminating Glaciers</a></h3>
+<p class="post-meta">Ma &amp; Bassis (2019), JGR: Earth Surface</p>
+</article>
+<article class="paper" id="direct-observations-of-submarine-melt-and-subsurface-geometr">
+<h3><a href="https://doi.org/10.1126/science.aax3528">Direct observations of submarine melt and subsurface geometry at a tidewater glacier</a></h3>
+<p class="post-meta">Sutherland et al. (2019), Science</p>
+</article>
+<article class="paper" id="dissolution-of-a-vertical-solid-surface-by-turbulent-composi">
+<h3><a href="https://doi.org/10.1017/jfm.2014.722">Dissolution of a vertical solid surface by turbulent compositional convection</a></h3>
+<p class="post-meta">Kerr &amp; McConnochie (2015), Journal of Fluid Mechanics</p>
+</article>
+<article class="paper" id="accurate-polynomial-expressions-for-the-density-and-specific">
+<h3><a href="https://doi.org/10.1016/j.ocemod.2015.04.002">Accurate polynomial expressions for the density and specific volume of seawater using the TEOS-10 standard</a></h3>
+<p class="post-meta">Roquet et al. (2015), Ocean Modelling</p>
+</article>
+<article class="paper" id="a-new-antarctic-peninsula-glacier-basin-inventory-and-observ">
+<h3><a href="https://doi.org/10.1017/S0954102014000200">A new Antarctic Peninsula glacier basin inventory and observed area changes since the 1940s</a></h3>
+<p class="post-meta">Cook et al. (2014), Antarctic Science</p>
+</article>
+<article class="paper" id="calving-on-tidewater-glaciers-amplified-by-submarine-frontal">
+<h3><a href="https://doi.org/10.5194/tc-7-119-2013">Calving on tidewater glaciers amplified by submarine frontal melting</a></h3>
+<p class="post-meta">O&#x27;Leary &amp; Christoffersen (2013), The Cryosphere</p>
+</article>
+<article class="paper" id="density-stratified-environments-the-double-tank-method">
+<h3><a href="https://doi.org/10.1007/s00348-008-0571-8">Density stratified environments: the double-tank method</a></h3>
+<p class="post-meta">Economidou &amp; Hunt (2009), Experiments in Fluids</p>
+</article>
+<article class="paper" id="a-gibbs-function-for-seawater-thermodynamics-for-6-to-80-c-a">
+<h3><a href="https://doi.org/10.1016/j.dsr.2008.07.004">A Gibbs function for seawater thermodynamics for −6 to 80 °C and salinity up to 120 g kg⁻¹</a></h3>
+<p class="post-meta">Feistel (2008), Deep Sea Research Part I</p>
+</article>
+<article class="paper" id="a-numerically-effective-calculation-of-sea-water-density">
+<h3><a href="https://doi.org/10.1016/S1369-9350(01)00002-5">A numerically effective calculation of sea water density</a></h3>
+<p class="post-meta">Sanderson et al. (2002), Marine Models</p>
+</article>
+<article class="paper" id="ice-blocks-melting-into-a-salinity-gradient">
+<h3><a href="https://doi.org/10.1017/S0022112080001206">Ice blocks melting into a salinity gradient</a></h3>
+<p class="post-meta">Huppert &amp; Turner (1980), Journal of Fluid Mechanics</p>
+</article>
+<article class="paper" id="density-gradient-techniques">
+<h3><a href="https://doi.org/10.1021/cr60223a003">Density Gradient Techniques</a></h3>
+<p class="post-meta">Oster &amp; Yamamoto (1963), Chemical Reviews</p>
+</article>
+<article class="paper" id="gradient-elution-of-phosphatides-from-silicic-acid-column">
+<h3><a href="https://doi.org/10.1016/0006-3002(62)91164-2">Gradient elution of phosphatides from silicic acid column</a></h3>
+<p class="post-meta">Bader &amp; Morgan (1962), Biochimica et Biophysica Acta</p>
+</article>
+<article class="paper" id="theory-and-application-of-two-supplementary-methods-of-const">
+<h3><a href="https://doi.org/10.1002/pol.1960.1204414421">Theory and application of two supplementary methods of constructing density gradient columns</a></h3>
+<p class="post-meta">Fortuin (1960), Journal of Polymer Science</p>
+</article>
+</section>
+<section>
+<h2 id="landfill-methane-plume-modelling">Landfill methane &amp; plume modelling</h2>
+<article class="paper" id="application-of-cavity-ring-down-spectroscopy-and-a-novel-nea">
+<h3><a href="https://doi.org/10.1016/j.mex.2023.102048">Application of cavity ring-down spectroscopy and a novel near surface Gaussian plume estimation approach to inverse model landfill methane emissions</a></h3>
+<p class="post-meta">Manheim et al. (2023), MethodsX</p>
+</article>
+<article class="paper" id="some-findings-on-the-spatial-and-temporal-distribution-of-me">
+<h3><a href="https://doi.org/10.1016/j.jclepro.2022.132334">Some findings on the spatial and temporal distribution of methane emissions in landfills</a></h3>
+<p class="post-meta">Delgado et al. (2022), Journal of Cleaner Production</p>
+</article>
+<article class="paper" id="methane-emission-dynamics-from-a-danish-landfill-the-effect-">
+<h3><a href="https://doi.org/10.1016/j.wasman.2021.11.043">Methane emission dynamics from a Danish landfill: The effect of changes in barometric pressure</a></h3>
+<p class="post-meta">Kissas et al. (2022), Waste Management</p>
+</article>
+<article class="paper" id="methodologies-for-measuring-fugitive-methane-emissions-from-">
+<h3><a href="https://doi.org/10.1016/j.wasman.2018.12.047">Methodologies for measuring fugitive methane emissions from landfills – A review</a></h3>
+<p class="post-meta">Mønster et al. (2019), Waste Management</p>
+</article>
+<article class="paper" id="estimation-of-fugitive-landfill-methane-emissions-using-surf">
+<h3><a href="https://doi.org/10.1016/j.wasman.2016.11.024">Estimation of fugitive landfill methane emissions using surface emission monitoring and Genetic Algorithms optimization</a></h3>
+<p class="post-meta">Kormi et al. (2018), Waste Management</p>
+</article>
+<article class="paper" id="variability-of-methane-emissions-from-an-old-landfill-over-d">
+<h3><a href="https://doi.org/10.1111/ejss.12004">Variability of methane emissions from an old landfill over different time-scales</a></h3>
+<p class="post-meta">Rachor et al. (2013), European Journal of Soil Science</p>
+</article>
+<article class="paper" id="the-mathematics-of-atmospheric-dispersion-modeling">
+<h3><a href="https://doi.org/10.1137/10080991X">The Mathematics of Atmospheric Dispersion Modeling</a></h3>
+<p class="post-meta">Stockie (2011), SIAM Review</p>
+</article>
+<article class="paper" id="line-source-emission-modelling">
+<h3><a href="https://doi.org/10.1016/S1352-2310(02)00177-2">Line source emission modelling</a></h3>
+<p class="post-meta">Nagendra &amp; Khare (2002), Atmospheric Environment</p>
+</article>
+<article class="paper" id="dispersion-of-odours-from-ground-level-agricultural-sources">
+<h3><a href="https://doi.org/10.1006/jaer.1993.1013">Dispersion of Odours From Ground Level Agricultural Sources</a></h3>
+<p class="post-meta">Smith (1993), Journal of Agricultural Engineering Research</p>
+</article>
+<article class="paper" id="a-comparison-between-predicted-and-measured-values-for-the-d">
+<h3><a href="https://doi.org/10.1016/S0021-8634(89)80071-X">A comparison between predicted and measured values for the dispersion of malodours from slurry</a></h3>
+<p class="post-meta">Carney &amp; Dodd (1989), Journal of Agricultural Engineering Research</p>
+</article>
+<article class="paper" id="the-estimation-of-the-dispersion-of-windborne-material">
+<h3>The estimation of the dispersion of windborne material</h3>
+<p class="post-meta">Pasquill (1961), The Meteorological Magazine</p>
+</article>
+<article class="paper" id="the-problem-of-diffusion-in-the-lower-atmosphere">
+<h3><a href="https://api.semanticscholar.org/CorpusID:122023956">The problem of diffusion in the lower atmosphere</a></h3>
+<p class="post-meta">Sutton (1947), Quarterly Journal of the Royal Meteorological Society</p>
+</article>
+</section>
+<section>
+<h2 id="rivers-estuaries-the-great-ouse">Rivers, estuaries &amp; the Great Ouse</h2>
+<article class="paper" id="impacts-of-riverine-pollution-on-greenhouse-gas-emissions-a-">
+<h3><a href="https://doi.org/10.1016/j.ecolind.2023.110649">Impacts of riverine pollution on greenhouse gas emissions: A comprehensive review</a></h3>
+<p class="post-meta">Upadhyay et al. (2023), Ecological Indicators</p>
+</article>
+<article class="paper" id="effects-of-increasing-temperatures-on-methane-concentrations">
+<h3><a href="https://doi.org/10.1002/2016JG003328">Effects of increasing temperatures on methane concentrations and methanogenesis during experimental incubation of sediments from oligotrophic and mesotrophic lakes</a></h3>
+<p class="post-meta">Fuchs et al. (2016), JGR: Biogeosciences</p>
+</article>
+<article class="paper" id="methane-emissions-from-uk-estuaries-re-evaluating-the-estuar">
+<h3><a href="https://doi.org/10.1016/j.marchem.2016.01.010">Methane emissions from UK estuaries: Re-evaluating the estuarine source of tropospheric methane from Europe</a></h3>
+<p class="post-meta">Upstill-Goddard &amp; Barnes (2016), Marine Chemistry</p>
+</article>
+<article class="paper" id="the-water-quality-of-the-great-ouse">
+<h3><a href="https://doi.org/10.1016/S0048-9697(00)00420-4">The water quality of the Great Ouse</a></h3>
+<p class="post-meta">Neal et al. (2000), Science of The Total Environment</p>
+</article>
+<article class="paper" id="nutrient-cycling-in-the-great-ouse-estuary-and-its-impact-on">
+<h3><a href="https://doi.org/10.1006/ecss.1996.0226">Nutrient cycling in the Great Ouse estuary and its impact on nutrient fluxes to The Wash, England</a></h3>
+<p class="post-meta">Rendell et al. (1997), Estuarine, Coastal and Shelf Science</p>
+</article>
+<article class="paper" id="methane-emissions-along-a-salt-marsh-salinity-gradient">
+<h3><a href="http://www.jstor.org/stable/1468663">Methane emissions along a salt marsh salinity gradient</a></h3>
+<p class="post-meta">Bartlett et al. (1987), Biogeochemistry</p>
+</article>
+</section>
+	</main>
+	</div>
+<script>
+// The sidebar stays hidden until the favourites box has scrolled off the top of the screen.
+(function () {
+	var nav = document.querySelector('.papers-sidebar'), fav = document.querySelector('.favourites');
+	if (!nav || !fav) return;
+	function update() { nav.classList.toggle('waiting', fav.getBoundingClientRect().bottom > 0); }
+	update();
+	window.addEventListener('scroll', update, { passive: true });
+	window.addEventListener('resize', update);
+})();
+</script>
+	<div class="footer">
+		<h1> <a href='./index.html'> Sam Hutton </a> </h1><p><i> Climate &amp; Data Science </i> </p>
+	</div>
+<script> window.onload = function() { document.documentElement.style.opacity = '1'; }
+</script>
+</body>
+</html>

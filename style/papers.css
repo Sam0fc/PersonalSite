@@ -1,0 +1,35 @@
+/* papers.html, on top of style.css and blog.css */
+.papers a { text-decoration: none; }
+.papers h2 { scroll-margin-top: 1rem; }
+.papers .paper { padding: 1.1rem 0 0.6rem; border-bottom: 1px solid #313244; }
+.papers .paper:last-child { border-bottom: none; }
+.papers .paper h3 { margin: 0; font-size: 1.15rem; line-height: 1.35; overflow-wrap: anywhere; }
+.papers .paper h3 a { color: #89b4fa; }
+.papers .paper h3 a:hover { text-decoration: underline; }
+.papers .paper .post-meta { margin: 0.2rem 0 0.6rem; }
+.papers .paper-notes { overflow-wrap: anywhere; }
+.papers .paper-notes p { margin-bottom: 0.7rem; }
+.papers .paper-notes ul { margin: 0 0 0.7rem; padding-left: 1.3rem; }
+
+.papers-layout { display: grid; grid-template-columns: 13rem minmax(0, 46rem); gap: 3rem; justify-content: center; }
+.papers-sidebar { position: sticky; top: 2rem; align-self: start; margin-top: 2rem; display: flex; flex-direction: column; gap: 0.7rem; border-left: 2px solid #45475a; padding-left: 1rem; line-height: 1.3; }
+.papers-sidebar a { color: #bac2de; }
+.papers-sidebar a:hover, .papers-sidebar a:focus-visible { color: #89b4fa; }
+@media (min-width: 1300px) {
+	.papers-layout { grid-template-columns: 13rem minmax(0, 60rem); }
+}
+@media (max-width: 900px) {
+	.papers-layout { grid-template-columns: minmax(0, 46rem); }
+	.papers-sidebar { display: none; }
+}
+/* favourites: boxed, with a gap before the topic sections */
+.papers .favourites { background: #181825; border: 1px solid #45475a; border-radius: 10px; padding: 0.2rem 1.5rem 0.6rem; margin: 1.5rem 0 4rem; }
+.papers .favourites h2 { margin-top: 1rem; }
+
+/* the sidebar fades in once the favourites have scrolled past (script in papers.html) */
+.papers-sidebar { transition: opacity 0.3s ease, visibility 0.3s; }
+.papers-sidebar.waiting { opacity: 0; visibility: hidden; }
+
+@media (prefers-reduced-motion: no-preference) {
+	html { scroll-behavior: smooth; }
+}
