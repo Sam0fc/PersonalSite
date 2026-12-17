@@ -3,7 +3,65 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Wheretarctica</title>
+<title>Wheretarctica: a daily Antarctica geography game</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="description" content="A free daily geography game about Antarctica. A pin drops somewhere on the continent: name the nearest glacier, mountain, station or ice shelf you know in three guesses, then zoom in to learn the place names around it.">
+<meta name="keywords" content="daily game, Antarctica, Antarctic geography, geography game, map game, map quiz, learn Antarctica, Antarctic place names, glaciers, ice shelves, research stations, polar, Wordle-like, education">
+<meta name="author" content="Sam Hutton">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://sam0fc.com/wheretarctica/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sam Hutton">
+<meta property="og:title" content="Wheretarctica: a daily Antarctica geography game">
+<meta property="og:description" content="A free daily geography game about Antarctica. A pin drops somewhere on the continent: name the nearest glacier, mountain, station or ice shelf you know in three guesses, then zoom in to learn the place names around it.">
+<meta property="og:url" content="https://sam0fc.com/wheretarctica/">
+<meta property="og:image" content="https://sam0fc.com/assets/wheretarctica.png">
+<meta property="og:image:alt" content="Wheretarctica: a map of Antarctica">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Wheretarctica: a daily Antarctica geography game">
+<meta name="twitter:description" content="A free daily geography game about Antarctica. A pin drops somewhere on the continent: name the nearest glacier, mountain, station or ice shelf you know in three guesses, then zoom in to learn the place names around it.">
+<meta name="twitter:image" content="https://sam0fc.com/assets/wheretarctica.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": [
+  "VideoGame",
+  "WebApplication"
+ ],
+ "name": "Wheretarctica",
+ "url": "https://sam0fc.com/wheretarctica/",
+ "description": "A free daily geography game about Antarctica. A pin drops somewhere on the continent: name the nearest glacier, mountain, station or ice shelf you know in three guesses, then zoom in to learn the place names around it.",
+ "image": "https://sam0fc.com/assets/wheretarctica.png",
+ "genre": [
+  "Geography",
+  "Puzzle",
+  "Educational"
+ ],
+ "gamePlatform": "Web browser",
+ "applicationCategory": "GameApplication",
+ "operatingSystem": "Any",
+ "isAccessibleForFree": true,
+ "inLanguage": "en",
+ "keywords": "daily game, Antarctica, Antarctic geography, geography game, map game, map quiz, learn Antarctica, Antarctic place names, glaciers, ice shelves, research stations, polar, Wordle-like, education",
+ "about": {
+  "@type": "Place",
+  "name": "Antarctica"
+ },
+ "educationalUse": "Learning Antarctic geography",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "GBP"
+ },
+ "author": {
+  "@type": "Person",
+  "name": "Sam Hutton",
+  "url": "https://sam0fc.com/"
+ }
+}
+</script>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;700&display=swap">
 <style>
@@ -78,9 +136,11 @@
   #done button:hover { color: #89b4fa; border-color: #89b4fa; }
   body.over #entry { display: none; }
   body.over #done { display: block; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 </style>
 </head>
 <body>
+<header class="sr-only"><h1>Wheretarctica: the daily Antarctica place-name game</h1><p>Each day a pin drops on Antarctica. Name a place as close to it as you can in three guesses, using over 20,000 official names from the SCAR Composite Gazetteer, then zoom in to see what's nearby. Play again with infinite mode.</p></header>
 <a class="home" href="../index.html"><img src="../assets/cover.png" alt="Home"></a>
 <button class="help" id="help" aria-label="How to play">?</button>
 <dialog id="info"><h2>Wheretarctica</h2><p>3 guesses to get as close as you can to the pin.</p></dialog>

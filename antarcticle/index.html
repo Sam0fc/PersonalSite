@@ -3,7 +3,66 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Antarcticle</title>
+<title>Antarcticle: a daily Antarctica climate and ice guessing game</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="description" content="A free daily guessing game about Antarctica. Find a hidden pin in six guesses using distance and clues about temperature, height, ice thickness, ice flow, snowfall, humidity, wind and cloud, then explore heatmaps of the real data.">
+<meta name="keywords" content="daily game, Antarctica, Antarctic climate, ice sheet, ice thickness, ice flow, glaciology, climate science, geography game, map game, learn Antarctica, polar science, Wordle-like, education, heatmap">
+<meta name="author" content="Sam Hutton">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://sam0fc.com/antarcticle/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sam Hutton">
+<meta property="og:title" content="Antarcticle: a daily Antarctica climate and ice guessing game">
+<meta property="og:description" content="A free daily guessing game about Antarctica. Find a hidden pin in six guesses using distance and clues about temperature, height, ice thickness, ice flow, snowfall, humidity, wind and cloud, then explore heatmaps of the real data.">
+<meta property="og:url" content="https://sam0fc.com/antarcticle/">
+<meta property="og:image" content="https://sam0fc.com/assets/antarcticle.png">
+<meta property="og:image:alt" content="Antarcticle: a map of Antarctica">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Antarcticle: a daily Antarctica climate and ice guessing game">
+<meta name="twitter:description" content="A free daily guessing game about Antarctica. Find a hidden pin in six guesses using distance and clues about temperature, height, ice thickness, ice flow, snowfall, humidity, wind and cloud, then explore heatmaps of the real data.">
+<meta name="twitter:image" content="https://sam0fc.com/assets/antarcticle.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": [
+  "VideoGame",
+  "WebApplication"
+ ],
+ "name": "Antarcticle",
+ "url": "https://sam0fc.com/antarcticle/",
+ "description": "A free daily guessing game about Antarctica. Find a hidden pin in six guesses using distance and clues about temperature, height, ice thickness, ice flow, snowfall, humidity, wind and cloud, then explore heatmaps of the real data.",
+ "image": "https://sam0fc.com/assets/antarcticle.png",
+ "genre": [
+  "Geography",
+  "Puzzle",
+  "Educational",
+  "Science"
+ ],
+ "gamePlatform": "Web browser",
+ "applicationCategory": "GameApplication",
+ "operatingSystem": "Any",
+ "isAccessibleForFree": true,
+ "inLanguage": "en",
+ "keywords": "daily game, Antarctica, Antarctic climate, ice sheet, ice thickness, ice flow, glaciology, climate science, geography game, map game, learn Antarctica, polar science, Wordle-like, education, heatmap",
+ "about": {
+  "@type": "Place",
+  "name": "Antarctica"
+ },
+ "educationalUse": "Learning Antarctic geography",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "GBP"
+ },
+ "author": {
+  "@type": "Person",
+  "name": "Sam Hutton",
+  "url": "https://sam0fc.com/"
+ }
+}
+</script>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;700&display=swap">
 <style>
@@ -79,9 +138,11 @@
   footer p { margin: 0.2rem 0; }
   footer a { color: #9399b2; }
   footer a:hover { color: #89b4fa; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 </style>
 </head>
 <body>
+<header class="sr-only"><h1>Antarcticle: the daily Antarctica climate and ice game</h1><p>A pin is hidden somewhere on the Antarctic ice. Each guess shows how far away you are and whether the hidden spot is further north, hotter, higher, thicker, faster flowing, snowier, more humid, windier, cloudier or further inland. Learn Antarctica from ERA5, ETOPO 2022 and ITS_LIVE data.</p></header>
 <a class="home" href="../index.html"><img src="../assets/cover.png" alt="Home"></a>
 <button class="round help" id="help" aria-label="How to play">?</button>
 <dialog id="info"><h2>Antarcticle</h2>

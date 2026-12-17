@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lorenz</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;700&display=swap">
+<style>
+  html { opacity: 0; transition: opacity 1s; }
+  html, body { margin: 0; height: 100%; background: #1e1e2e; overflow: hidden; }
+  body { font-family: 'Source Sans 3', 'Source Sans Pro', sans-serif; color: #cdd6f4; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+  canvas.dragging { cursor: grabbing; }
+  .home { position: fixed; top: 10px; left: 10px; z-index: 1; }
+  .home img { height: 2.5rem; }
+  .cell { position: fixed; right: 16px; bottom: 2.6rem; width: min(92vw, 380px); pointer-events: none; }
+  .cell canvas { position: static; display: block; width: 100%; height: auto; border-radius: 6px; cursor: default; }
+  @media (max-width: 40rem) { .cell { left: 4vw; right: 4vw; width: auto; bottom: 2.6rem; } }
+  /* the view's rotation: follows the slow spin until you move it */
+  .turn { position: fixed; top: 22px; left: 50%; transform: translateX(-50%); z-index: 1;
+          width: min(40vw, 11rem); margin: 0; opacity: .35; transition: opacity .3s;
+          -webkit-appearance: none; appearance: none; background: transparent; cursor: pointer; }
+  .turn:hover, .turn:focus-visible, .turn:active { opacity: 1; }
+  .turn:focus { outline: none; }
+  .turn::-webkit-slider-runnable-track { height: 2px; background: #585b70; border-radius: 1px; }
+  .turn::-moz-range-track { height: 2px; background: #585b70; border-radius: 1px; }
+  .turn::-webkit-slider-thumb { -webkit-appearance: none; width: 12px; height: 12px; margin-top: -5px;
+                                border-radius: 50%; background: #b4befe; border: none; }
+  .turn::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%; background: #b4befe; border: none; }
+  footer { position: fixed; left: 0; right: 0; bottom: .6rem; text-align: center; color: #6c7086; font-size: .75rem; }
+  footer a { color: #7f849c; }
+  footer a:hover { color: #89b4fa; }
+</style>
+</head>
+<body>
+<a class="home" href="../index.html"><img src="../assets/cover.png" alt="Home"></a>
+<input class="turn" id="turn" type="range" min="0" max="360" step="0.5" value="0" aria-label="Rotate the view">
+<canvas id="c" aria-label="The Lorenz attractor; drag the point to move it"></canvas>
+<div class="cell"><canvas id="cell" width="380" height="150" aria-label="Convection rolls driven by the Lorenz point: x sets how fast they turn, y and z the temperature"></canvas></div>
+<footer>This toy was created by <a href="../index.html">Sam0fc</a>, with assistance from an AI coding agent.</footer>
+<script>
+'use strict';
+// The Lorenz system, integrated live (RK4). Press anywhere to grab the point and drag it:
+// it keeps its depth, while held a faint line shows where it would go from there, and
+// on release it carries on from where you left it.
+const SIGMA = 10, RHO = 28, BETA = 8 / 3;
+const H = 0.004;            // RK4 step (model time)
+const SPEED = 0.55;         // model time per second
+const TRAIL = 3000;         // trail points kept
+const PREVIEW = 1800;       // steps of preview while dragging
+const CENTRE = [0, 0, 25];
+const EL = 24 * Math.PI / 180;   // the home page's matplotlib view: elevation 24 deg, azimuth -59.5 deg
+let az = -59.5 * Math.PI / 180;
+const SPIN = 0.04;          // radians per second the view turns
+const LAV = '180, 190, 254';     // #b4befe
+
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function f(s) { return [SIGMA * (s[1] - s[0]), s[0] * (RHO - s[2]) - s[1], s[0] * s[1] - BETA * s[2]]; }
+function rk4(s) {
+  const k1 = f(s);
+  const k2 = f([s[0] + H / 2 * k1[0], s[1] + H / 2 * k1[1], s[2] + H / 2 * k1[2]]);
+  const k3 = f([s[0] + H / 2 * k2[0], s[1] + H / 2 * k2[1], s[2] + H / 2 * k2[2]]);
+  const k4 = f([s[0] + H * k3[0], s[1] + H * k3[1], s[2] + H * k3[2]]);
+  return [0, 1, 2].map(d => s[d] + H / 6 * (k1[d] + 2 * k2[d] + 2 * k3[d] + k4[d]));
+}
+
+// orthographic camera: right, up and towards-the-viewer unit vectors
+function axes() {
+  const ca = Math.cos(az), sa = Math.sin(az), ce = Math.cos(EL), se = Math.sin(EL);
+  return { r: [-sa, ca, 0], u: [-se * ca, -se * sa, ce], d: [ce * ca, ce * sa, se] };
+}
+let W, Hh, scale, A = axes();
+function resize() {
+  const dpr = window.devicePixelRatio || 1;
+  W = innerWidth; Hh = innerHeight;
+  cv.width = W * dpr; cv.height = Hh * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  scale = Math.min(W, Hh) / 62;
+}
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+function toScreen(s) {
+  const p = [s[0] - CENTRE[0], s[1] - CENTRE[1], s[2] - CENTRE[2]];
+  return [W / 2 + dot(p, A.r) * scale, Hh / 2 - dot(p, A.u) * scale];
+}
+function fromScreen(x, y, depth) {
+  const sx = (x - W / 2) / scale, sy = (Hh / 2 - y) / scale;
+  const clamp = v => Math.max(-70, Math.min(70, v));
+  return [0, 1, 2].map(i => CENTRE[i] + clamp(sx * A.r[i] + sy * A.u[i] + depth * A.d[i]));
+}
+
+// the rotation slider: shows the spin, and stops it once you take hold of it
+const turn = document.getElementById('turn');
+let spinning = !reduced;
+const deg = a => ((a * 180 / Math.PI) % 360 + 360) % 360;
+turn.value = deg(az);
+turn.addEventListener('input', () => { spinning = false; az = turn.value * Math.PI / 180; });
+
+let state = [1, 1, 20];
+for (let i = 0; i < 2000; i++) state = rk4(state);   // settle onto the attractor first
+let trail = [];             // recent states; null marks a break where the point was moved
+for (let i = 0; i < TRAIL; i++) { state = rk4(state); trail.push(state); }
+let dragging = false, preview = [], depth = 0;
+
+function grab(ev) {
+  dragging = true; cv.classList.add('dragging');
+  cv.setPointerCapture(ev.pointerId);
+  depth = dot([state[0] - CENTRE[0], state[1] - CENTRE[1], state[2] - CENTRE[2]], A.d);
+  trail.push(null);
+  move(ev);
+}
+function move(ev) {
+  if (!dragging) return;
+  state = fromScreen(ev.clientX, ev.clientY, depth);
+  preview = [state];
+  for (let i = 0; i < PREVIEW; i++) preview.push(rk4(preview[preview.length - 1]));
+}
+function release() {
+  if (!dragging) return;
+  dragging = false; cv.classList.remove('dragging'); preview = [];
+}
+cv.addEventListener('pointerdown', grab);
+cv.addEventListener('pointermove', move);
+cv.addEventListener('pointerup', release);
+cv.addEventListener('pointercancel', release);
+
+function stroke(points, colourAt) {
+  // draw in short pieces so the colour can change along the line
+  const P = 24;
+  for (let a = 0; a < points.length - 1; a += P) {
+    ctx.beginPath(); let open = false;
+    for (let i = a; i <= Math.min(a + P, points.length - 1); i++) {
+      if (!points[i]) { open = false; continue; }
+      const [x, y] = toScreen(points[i]);
+      if (open) ctx.lineTo(x, y); else { ctx.moveTo(x, y); open = true; }
+    }
+    ctx.strokeStyle = colourAt(a / points.length); ctx.stroke();
+  }
+}
+
+let last = null, carry = 0;
+function frame(now) {
+  const dt = last === null ? 0.016 : Math.min((now - last) / 1000, 0.1); last = now;
+  if (!dragging) {
+    carry += (reduced ? 0.15 : SPEED) * dt / H;
+    while (carry >= 1) { state = rk4(state); trail.push(state); carry--; }
+    if (trail.length > TRAIL) trail.splice(0, trail.length - TRAIL);
+  }
+  if (spinning && !dragging) { az += SPIN * dt; turn.value = deg(az); }
+  A = axes();
+
+  ctx.clearRect(0, 0, W, Hh);
+  ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+  ctx.lineWidth = Math.max(1.5, scale * 0.12);
+  stroke(trail, t => `rgba(${LAV}, ${(0.08 + 0.92 * t ** 1.6).toFixed(3)})`);
+  if (preview.length) {
+    ctx.setLineDash([2, 6]); ctx.lineWidth = Math.max(1, scale * 0.07);
+    stroke(preview, t => `rgba(205, 214, 244, ${(0.55 * (1 - t)).toFixed(3)})`);
+    ctx.setLineDash([]);
+  }
+  const [hx, hy] = toScreen(state), R = Math.max(18, scale * 1.6);
+  const g = ctx.createRadialGradient(hx, hy, 0, hx, hy, R);
+  g.addColorStop(0, 'rgba(205, 214, 244, 0.9)'); g.addColorStop(0.35, `rgba(${LAV}, 0.45)`); g.addColorStop(1, `rgba(${LAV}, 0)`);
+  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(hx, hy, R, 0, 2 * Math.PI); ctx.fill();
+  ctx.fillStyle = '#eff1fd'; ctx.beginPath(); ctx.arc(hx, hy, Math.max(4, scale * 0.35), 0, 2 * Math.PI); ctx.fill();
+  drawCell(dt);
+  requestAnimationFrame(frame);
+}
+/* ---------- the convection the equations came from ----------
+   Lorenz (1963) truncated Rayleigh-Benard convection between a hot floor and a cold lid
+   to three numbers: x, how fast the rolls overturn; y, the temperature difference
+   between rising and sinking fluid; z, how far the temperature profile is bent from a
+   straight line. The fields here are his:
+     stream function  psi ~ x sin(pi a X) sin(pi Z)
+     temperature      T = (1 - Z) + (sqrt2 y cos(pi a X) sin(pi Z) - z sin(2 pi Z)) / (pi r)
+   for 0 <= Z <= 1 and one wavelength in X (two rolls), with a = 1/sqrt2.          */
+const cell = document.getElementById('cell'), cc = cell.getContext('2d');
+const AW = Math.SQRT1_2, BW = 2 / AW;                 // box is 2*sqrt(2) wide, 1 high
+const FW = 96, FH = 34;                               // temperature field resolution
+const field = document.createElement('canvas'); field.width = FW; field.height = FH;
+const fctx = field.getContext('2d'), fimg = fctx.createImageData(FW, FH);
+const COSX = Float32Array.from({ length: FW }, (_, i) => Math.cos(Math.PI * AW * (i + 0.5) / FW * BW));
+const SZ = Float32Array.from({ length: FH }, (_, j) => Math.sin(Math.PI * (1 - (j + 0.5) / FH)));
+const S2Z = Float32Array.from({ length: FH }, (_, j) => Math.sin(2 * Math.PI * (1 - (j + 0.5) / FH)));
+const HEAT = [[30, 102, 245], [137, 180, 250], [205, 214, 244], [250, 179, 135], [243, 139, 168]].map(c => c);
+function heatColour(t) {
+  t = Math.min(1, Math.max(0, t)) * (HEAT.length - 1);
+  const i = Math.min(HEAT.length - 2, Math.floor(t)), f = t - i;
+  return HEAT[i].map((c, k) => c + (HEAT[i + 1][k] - c) * f);
+}
+const TRACERS = Array.from({ length: 220 }, () => ({ x: Math.random() * BW, z: 0.05 + 0.9 * Math.random(), tail: [] }));
+function flow(x, z, X) {   // velocity from the stream function, up to a constant
+  return [-X * Math.sin(Math.PI * AW * x) * Math.PI * Math.cos(Math.PI * z),
+           X * Math.PI * AW * Math.cos(Math.PI * AW * x) * Math.sin(Math.PI * z)];
+}
+function drawCell(dt) {
+  const [X, Y, Z] = state, k = 1 / (Math.PI * RHO);
+  for (let j = 0; j < FH; j++) {
+    const z = 1 - (j + 0.5) / FH;
+    for (let i = 0; i < FW; i++) {
+      const T = (1 - z) + (Math.SQRT2 * Y * COSX[i] * SZ[j] - Z * S2Z[j]) * k;
+      const c = heatColour(T), o = (j * FW + i) * 4;
+      fimg.data[o] = c[0]; fimg.data[o + 1] = c[1]; fimg.data[o + 2] = c[2]; fimg.data[o + 3] = 255;
+    }
+  }
+  fctx.putImageData(fimg, 0, 0);
+  const cw = cell.width, ch = cell.height, plate = 5, bh = ch - 2 * plate;
+  cc.clearRect(0, 0, cw, ch);
+  cc.fillStyle = '#f38ba8'; cc.fillRect(0, ch - plate, cw, plate);     // hot floor
+  cc.fillStyle = '#1e66f5'; cc.fillRect(0, 0, cw, plate);              // cold lid
+  cc.imageSmoothingEnabled = true; cc.globalAlpha = 0.85;
+  cc.drawImage(field, 0, plate, cw, bh); cc.globalAlpha = 1;
+  // tracers ride the rolls: speed scaled so a typical |x| ~ 10 turns a roll in a few seconds
+  const K = reduced ? 0.01 : 0.035, sx = cw / BW;
+  cc.strokeStyle = 'rgba(30, 30, 46, 0.55)'; cc.lineWidth = 1.4; cc.lineCap = 'round';
+  for (const p of TRACERS) {
+    const v1 = flow(p.x, p.z, X), h = K * dt;
+    const v2 = flow(p.x + v1[0] * h / 2, p.z + v1[1] * h / 2, X);
+    p.x = Math.min(BW - 1e-3, Math.max(1e-3, p.x + v2[0] * h));
+    p.z = Math.min(1 - 1e-3, Math.max(1e-3, p.z + v2[1] * h));
+    if (Math.random() < 0.003) { p.x = Math.random() * BW; p.z = 0.05 + 0.9 * Math.random(); p.tail = []; }
+    p.tail.push([p.x * sx, plate + (1 - p.z) * bh]);
+    if (p.tail.length > 7) p.tail.shift();
+    cc.beginPath(); p.tail.forEach(([a, b], i) => i ? cc.lineTo(a, b) : cc.moveTo(a, b)); cc.stroke();
+  }
+}
+
+addEventListener('resize', resize);
+resize();
+requestAnimationFrame(frame);
+document.documentElement.style.opacity = 1;
+</script>
+</body>
+</html>
