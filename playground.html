@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Playground - Sam Hutton</title>
+<link rel="stylesheet" href="./style/style.css">
+<style>
+	/* the game thumbnails are drawn on the page colour, not white */
+	.panel img.dark { background-color: transparent; }
+</style>
+</head>
+
+<body>
+	<div class="page-head">
+		<a href='./index.html'> <img src="./assets/cover.png" alt="Lorenz Attractor"></a>
+		<h1> Playground </h1>
+	</div>
+	<div class="portfolio-panels">
+		<a class="panel" href='./wheretarctica/index.html'>
+			<h2> Wheretarctica </h2>
+			<img class="dark" src="./assets/wheretarctica.png" alt="Map of Antarctica with a pin">
+			<p> A daily game: name a place as close as you can to a pin on Antarctica. </p>
+		</a>
+		<a class="panel" href='./antarcticle/index.html'>
+			<h2> Antarcticle </h2>
+			<img class="dark" src="./assets/antarcticle.png" alt="Heatmap of Antarctic ice thickness">
+			<p> A daily game: find a hidden pin from clues about temperature, ice, snow and wind. </p>
+		</a>
+	</div>
+	<div class="footer">
+		<h1> <a href='./index.html'> Sam Hutton </a> </h1><p><i> Climate & Data Science </i> </p>
+	</div>
+<script> window.onload = function() { document.documentElement.style.opacity = '1'; }
+</script>
+</body>
+</html>

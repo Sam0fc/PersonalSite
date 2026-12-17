@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wheretarctica</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;700&display=swap">
+<style>
+  html { opacity: 0; transition: opacity 1s; }
+  body {
+    margin: 0; min-height: 100vh; min-height: 100svh;
+    background: #1e1e2e; color: #cdd6f4;
+    font-family: 'Source Sans 3', 'Source Sans Pro', sans-serif;
+    display: flex; flex-direction: column; align-items: center;
+    gap: 1.2rem; padding: 1rem 0 2rem; box-sizing: border-box;
+  }
+  .home { position: absolute; top: 10px; left: 10px; }
+  .home img { height: 2.5rem; }
+  .help { position: absolute; top: 14px; right: 14px; }
+  .help, .zoom { width: 2rem; height: 2rem; border-radius: 50%;
+          background: none; border: 1px solid #45475a; color: #9399b2; font: inherit; font-size: 1.1rem; cursor: pointer; }
+  .help:hover, .zoom:hover { color: #89b4fa; border-color: #89b4fa; }
+  dialog { background: #313244; color: #cdd6f4; border: none; border-radius: 10px; padding: 1.4rem 1.8rem;
+           max-width: min(80vw, 26rem); text-align: center; text-wrap: balance; font-family: 'Palatino', serif; font-size: 1.2rem; line-height: 1.5; }
+  dialog::backdrop { background: rgba(17, 17, 27, .7); }
+  dialog h2 { font-family: 'Source Sans 3', 'Source Sans Pro', sans-serif; margin: 0 0 .5rem; font-size: 1.4rem; }
+  dialog p { margin: 0; }
+  #map { width: min(92vw, 70vh, 44rem); aspect-ratio: 1; display: block; border-radius: 50%; background: #26344d; }
+  .ice { fill: #e6ebf8; stroke: #a6adc8; stroke-width: 0.6; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+  .target { fill: #f38ba8; }
+  .ring { fill: none; stroke: #f38ba8; vector-effect: non-scaling-stroke; stroke-width: 2; }
+  .guess { fill: #1e66f5; stroke: #e6ebf8; vector-effect: non-scaling-stroke; stroke-width: 1.5; }
+  .link { stroke: #1e66f5; stroke-width: 1.5; stroke-dasharray: 4 4; vector-effect: non-scaling-stroke; fill: none; }
+  .place { fill: #45475a; }
+  .label { font-family: 'Source Sans 3', 'Source Sans Pro', sans-serif; fill: #1e1e2e;
+           paint-order: stroke; stroke: #e6ebf8; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+  .label.guessed { fill: #1e66f5; font-weight: 700; }
+  .label.answer { fill: #d20f39; font-weight: 700; }
+  .label.big { font-style: italic; }
+  .labels { opacity: 0; transition: opacity .6s; pointer-events: none; }
+  .labels.on { opacity: 1; }
+  .mapwrap { position: relative; margin-top: auto; }
+  footer { margin-top: auto; max-width: 40rem; padding: 0 1rem; color: #7f849c; font-size: 0.75rem;
+           line-height: 1.5; text-align: center; text-wrap: balance; }
+  footer p { margin: 0.2rem 0; }
+  footer a { color: #9399b2; }
+  footer a:hover { color: #89b4fa; }
+  .zooms { display: none; position: absolute; right: 0; bottom: 0; flex-direction: column; gap: 6px; }
+  body.over .zooms { display: flex; }
+  .zoom:disabled { opacity: .3; cursor: default; color: #9399b2; border-color: #45475a; }
+
+  .play { width: min(92vw, 24rem); position: relative; }
+  input {
+    width: 100%; box-sizing: border-box; padding: .65rem .9rem;
+    background: #313244; color: #cdd6f4; border: 1px solid #45475a; border-radius: 8px;
+    font: inherit; font-size: 1.15rem; text-align: center; outline: none;
+  }
+  input:focus { border-color: #89b4fa; }
+  input::placeholder { color: #6c7086; }
+  #sugg { list-style: none; margin: 4px 0 0; padding: 0; position: absolute; width: 100%; z-index: 2;
+          background: #313244; border-radius: 8px; overflow: hidden; }
+  #sugg li { padding: .4rem .9rem; cursor: pointer; text-align: center; }
+  #sugg li.on { background: #45475a; color: #89b4fa; }
+  #guesses { list-style: none; margin: .6rem 0 0; padding: 0; font-variant-numeric: tabular-nums; }
+  #guesses li { display: flex; gap: .8rem; padding: .15rem .2rem; color: #bac2de; }
+  #guesses .n { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #guesses .d { color: #9399b2; }
+  #guesses .s { min-width: 2.6em; text-align: right; color: #cdd6f4; }
+  #guesses li.best .s { color: #89b4fa; font-weight: 700; }
+  .pips { display: flex; gap: 6px; justify-content: center; margin-top: .7rem; }
+  .pips span { width: 8px; height: 8px; border-radius: 50%; background: #45475a; }
+  .pips span.used { background: #89b4fa; }
+  #done { display: none; text-align: center; }
+  #done .score { font-family: 'Palatino', serif; font-size: 3rem; line-height: 1; }
+  #done button { margin-top: .5rem; background: none; border: 1px solid #45475a; color: #9399b2; border-radius: 8px;
+                 font: inherit; padding: .25rem .8rem; cursor: pointer; }
+  #done button:hover { color: #89b4fa; border-color: #89b4fa; }
+  body.over #entry { display: none; }
+  body.over #done { display: block; }
+</style>
+</head>
+<body>
+<a class="home" href="../index.html"><img src="../assets/cover.png" alt="Home"></a>
+<button class="help" id="help" aria-label="How to play">?</button>
+<dialog id="info"><h2>Wheretarctica</h2><p>3 guesses to get as close as you can to the pin.</p></dialog>
+
+<div class="mapwrap">
+<svg id="map" viewBox="-3400 -3400 6800 6800" aria-label="Map of Antarctica">
+  <path class="ice" id="coast"/>
+  <g id="links"></g>
+  <g id="labels" class="labels"></g>
+  <g id="labels-far" class="labels"></g>
+  <g id="labels-all" class="labels"></g>
+  <g id="marks"></g>
+</svg>
+<div class="zooms"><button class="zoom" id="zoom-in" aria-label="Zoom in">+</button><button class="zoom" id="zoom-out" aria-label="Zoom out">−</button></div>
+</div>
+
+<div class="play">
+  <div id="entry">
+    <input id="q" autocomplete="off" spellcheck="false" placeholder="…" aria-label="Name a place near the red dot">
+    <ul id="sugg"></ul>
+  </div>
+  <div id="done"><div class="score" id="score"></div><button id="share">copy</button> <button id="again">infinite</button></div>
+  <ul id="guesses"></ul>
+  <div class="pips" id="pips"></div>
+</div>
+
+<footer>
+  <p>Place names from the <a href="https://data.aad.gov.au/aadc/gaz/scar/">SCAR Composite Gazetteer of Antarctica</a>
+  (Australian Antarctic Data Centre). Coastline and ice shelves from <a href="https://www.naturalearthdata.com/">Natural Earth</a>.</p>
+  <p>This game was created by Sam0fc, with assistance from an AI coding agent.</p>
+</footer>
+
+<script src="data.js"></script>
+<script>
+'use strict';
+const TRIES = 3, R = 6371, K = (1 + Math.sin(71 * Math.PI / 180)) / 2;
+const NS = 'http://www.w3.org/2000/svg';
+const $ = id => document.getElementById(id);
+const svg = $('map');
+
+const proj = (lat, lon) => {
+  const l = lon * Math.PI / 180, rho = 2 * R * K * Math.tan(Math.PI / 4 + lat * Math.PI / 360);
+  return [rho * Math.sin(l), -rho * Math.cos(l)];
+};
+const km = (a, b) => {  // great circle, [lat, lon]
+  const r = Math.PI / 180, dl = (b[0] - a[0]) * r, dn = (b[1] - a[1]) * r;
+  const h = Math.sin(dl / 2) ** 2 + Math.cos(a[0] * r) * Math.cos(b[0] * r) * Math.sin(dn / 2) ** 2;
+  return 2 * R * Math.asin(Math.min(1, Math.sqrt(h)));
+};
+const points = d => Math.round(1000 * Math.exp(-d / 300));
+const norm = s => s.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+  .replace(/[^a-z0-9 ]+/g, ' ').trim().replace(/\s+/g, ' ');
+const el = (tag, attrs, parent) => {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+};
+
+// the view, in km; px() converts screen pixels to km at the current zoom
+let view = { x: 0, y: 0, w: 6800 };
+const px = n => n * view.w / svg.getBoundingClientRect().width;
+function setView(v) {
+  view = v;
+  svg.setAttribute('viewBox', `${v.x - v.w / 2} ${v.y - v.w / 2} ${v.w} ${v.w}`);
+  for (const c of svg.querySelectorAll('[data-r]')) c.setAttribute('r', px(+c.dataset.r));
+  for (const t of svg.querySelectorAll('text')) {
+    t.setAttribute('font-size', px(+t.dataset.fs));
+    t.setAttribute('stroke-width', 3);
+    t.setAttribute('x', +t.dataset.x + px(+t.dataset.dx));
+    t.setAttribute('y', +t.dataset.y + px(4));
+  }
+}
+
+let D, places, answer, target, T, today, key, state, index, closest, infinite = false;
+
+function dayKey(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+
+async function main() {
+  D = window.ANTARCTICA;
+  const now = new Date();
+  today = dayKey(now);
+  const [y, m, d] = D.start.split('-').map(Number);
+  const n = Math.round((new Date(now.getFullYear(), now.getMonth(), now.getDate()) - new Date(y, m - 1, d)) / 864e5);
+  places = D.places.map(([lat, lon, imp, tier, nc], i) => ({ i, lat, lon, imp, tier, nc, xy: proj(lat, lon), names: D.names[i] }));
+  // one search entry per distinct name; a name can belong to several places
+  const byName = new Map();
+  places.forEach(p => p.names.forEach((nm, j) => {
+    const k = norm(nm);
+    if (!byName.has(k)) byName.set(k, { name: nm, k, words: k.split(' '), ps: [], imp: 0, primary: false });
+    const e = byName.get(k); e.ps.push(p); e.imp = Math.max(e.imp, p.imp); e.primary ||= j === 0;
+  }));
+  index = [...byName.values()];
+
+  startRound(D.targets[((n % D.targets.length) + D.targets.length) % D.targets.length], 'antarctica:' + today);
+  window.addEventListener('resize', () => setView(view));
+  document.documentElement.style.opacity = 1;
+}
+
+// a round: today's (saved under its storage key) or an infinite one (no key, not saved)
+function startRound(i, storageKey) {
+  answer = i; target = [places[i].lat, places[i].lon]; T = places[i].xy;
+  closest = Math.round(Math.min(...places.map(p => km(target, [p.lat, p.lon]))));
+  key = storageKey; infinite = !storageKey;
+  state = key ? JSON.parse(localStorage.getItem(key) || '{"g":[]}') : { g: [] };
+
+  for (const id of ['links', 'labels', 'labels-far', 'labels-all', 'marks', 'guesses']) $(id).innerHTML = '';
+  for (const l of LEVELS) $(GROUP[l]).classList.remove('on');
+  document.body.classList.remove('over');
+  $('pips').style.display = ''; $('share').textContent = 'copy';
+  if ($('coast').tagName !== 'path') $('coast').replaceWith(el('path', { class: 'ice', id: 'coast' }));
+  $('coast').setAttribute('d', D.overview);
+  view = { x: 0, y: 0, w: 2 * D.edge };
+
+  el('circle', { class: 'ring', cx: T[0], cy: T[1], 'data-r': 9 }, $('marks'));
+  el('circle', { class: 'target', cx: T[0], cy: T[1], 'data-r': 4 }, $('marks'));
+  state.g.forEach(g => drawGuess(g, false));
+  pips();
+  setView(view);
+  if (over()) finish(false); else $('q').focus();
+}
+
+/* ---------- search ---------- */
+let hits = [], sel = 0;
+function search(q) {
+  const qn = norm(q);
+  if (!qn) return [];
+  const qw = qn.split(' ');
+  const out = [];
+  for (const e of index) {
+    let ok = true, j = 0;
+    for (const w of qw) {  // each typed word starts a word of the name, in order
+      while (j < e.words.length && !e.words[j].startsWith(w)) j++;
+      if (j++ >= e.words.length) { ok = false; break; }
+    }
+    if (!ok) continue;
+    const rank = (e.k === qn ? 1000 : 0) + (e.k.startsWith(qn) ? 100 : 0) + (e.primary ? 150 : 0) + e.imp * 4 - e.k.length / 4;
+    out.push([rank, e]);
+  }
+  const seen = new Set(), res = [];
+  for (const [, e] of out.sort((a, b) => b[0] - a[0])) {
+    const id = e.ps.map(p => p.i).join();
+    if (seen.has(id)) continue;
+    seen.add(id); res.push(e);
+    if (res.length === 6) break;
+  }
+  return res;
+}
+function showSugg() {
+  const ul = $('sugg'); ul.innerHTML = '';
+  hits.forEach((e, i) => {
+    const li = document.createElement('li');
+    li.textContent = e.name; if (i === sel) li.className = 'on';
+    li.onmousedown = ev => { ev.preventDefault(); guess(e); };
+    ul.appendChild(li);
+  });
+}
+$('q').addEventListener('input', () => { hits = search($('q').value); sel = 0; showSugg(); });
+$('q').addEventListener('keydown', ev => {
+  if (ev.key === 'ArrowDown') { sel = Math.min(sel + 1, hits.length - 1); showSugg(); ev.preventDefault(); }
+  else if (ev.key === 'ArrowUp') { sel = Math.max(sel - 1, 0); showSugg(); ev.preventDefault(); }
+  else if (ev.key === 'Enter' && hits[sel]) guess(hits[sel]);
+  else if (ev.key === 'Escape') { hits = []; showSugg(); }
+});
+
+/* ---------- play ---------- */
+function guess(e) {
+  // a shared name counts as the place nearest the target
+  let best = null;
+  for (const p of e.ps) { const d = km(target, [p.lat, p.lon]); if (!best || d < best.d) best = { p, d }; }
+  if (state.g.some(g => g.p === best.p.i)) { $('q').value = ''; hits = []; showSugg(); return; }
+  const g = { name: e.name, p: best.p.i, d: Math.round(best.d) };
+  state.g.push(g);
+  if (key) localStorage.setItem(key, JSON.stringify(state));
+  $('q').value = ''; hits = []; showSugg();
+  drawGuess(g, true); pips(); setView(view);
+  if (over()) finish(true);
+}
+// over after the last try, or as soon as a guess is the closest named place there is
+const over = () => state.g.length >= TRIES || state.g.some(g => g.d <= closest);
+const bestScore = () => Math.max(...state.g.map(g => points(g.d)));
+
+function drawGuess(g, fresh) {
+  const p = places[g.p];
+  el('line', { class: 'link', x1: T[0], y1: T[1], x2: p.xy[0], y2: p.xy[1] }, $('links'));
+  el('circle', { class: 'guess', cx: p.xy[0], cy: p.xy[1], 'data-r': 5 }, $('marks'));
+  const li = document.createElement('li');
+  li.innerHTML = '<span class="n"></span><span class="d"></span><span class="s"></span>';
+  li.querySelector('.n').textContent = g.name;
+  li.querySelector('.d').textContent = g.d.toLocaleString() + ' km';
+  li.querySelector('.s').textContent = points(g.d);
+  $('guesses').appendChild(li);
+  const s = bestScore();
+  [...$('guesses').children].forEach((li, i) => li.classList.toggle('best', points(state.g[i].d) === s));
+}
+function pips() {
+  $('pips').innerHTML = '';
+  for (let i = 0; i < TRIES; i++) {
+    const s = document.createElement('span'); if (i < state.g.length) s.className = 'used';
+    $('pips').appendChild(s);
+  }
+}
+
+/* ---------- reveal ---------- */
+const box = (r, x, y) => ({ x, y, w: 2 * r });
+const LEVELS = ['near', 'far', 'all'], GROUP = { near: 'labels', far: 'labels-far', all: 'labels-all' };
+let zoomed = {}, at = 'near', moving = false;
+
+// label places around the view's centre, guesses first, in the order given; skip overlaps
+function label(group, v, order, max) {
+  const r = v.w / 2, S = svg.getBoundingClientRect().width / v.w;  // px per km
+  const boxes = [[T[0] * S - 12, T[1] * S - 12, T[0] * S + 12, T[1] * S + 12]];
+  const guessed = new Map(state.g.map(g => [g.p, g.name]));
+  const inView = p => Math.hypot(p.xy[0] - v.x, p.xy[1] - v.y) < r * 0.9;
+  const must = p => guessed.has(p.i) || p.i === answer;  // always labelled, overlaps or not
+  const cand = [places[answer], ...places.filter(p => guessed.has(p.i) && inView(p)), ...order.filter(inView)];
+  const done = new Set(); let shown = 0;
+  for (const p of cand) {
+    if (done.has(p.i) || (shown >= max && !must(p))) continue;
+    done.add(p.i);
+    const name = guessed.get(p.i) || p.names[0];
+    const fs = 13, w = name.length * fs * 0.5 + 8, h = fs + 2;
+    const sx = p.xy[0] * S, sy = p.xy[1] * S;
+    const inside = x => Math.hypot(x - v.x * S, sy - v.y * S) < r * S * 0.97;
+    const right = inside(sx + 6 + w) || !inside(sx - 6 - w);
+    if (!inside(right ? sx + 6 + w : sx - 6 - w) && !must(p)) continue;
+    const b = right ? [sx - 4, sy - h / 2, sx + 6 + w, sy + h / 2] : [sx - 6 - w, sy - h / 2, sx + 4, sy + h / 2];
+    if (!must(p) && boxes.some(o => o[0] < b[2] && b[0] < o[2] && o[1] < b[3] && b[1] < o[3])) continue;
+    boxes.push(b); shown++;
+    el('circle', { class: 'place', cx: p.xy[0], cy: p.xy[1], 'data-r': 2.5 }, group);
+    const t = el('text', { class: 'label' + (p.i === answer ? ' answer' : guessed.has(p.i) ? ' guessed' : p.tier === 3 ? ' big' : ''),
+      'text-anchor': right ? 'start' : 'end', 'data-x': p.xy[0], 'data-y': p.xy[1], 'data-dx': right ? 6 : -6, 'data-fs': fs }, group);
+    t.textContent = name;
+  }
+}
+
+function fly(goal, done, delay = 0) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { setView(goal); return done(); }
+  const from = { ...view }, t0 = performance.now() + delay, dur = 2000;
+  const ease = t => t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
+  moving = true;
+  (function frame(now) {
+    const t = Math.min(1, Math.max(0, (now - t0) / dur)), e = ease(t);
+    const w = Math.exp(Math.log(from.w) * (1 - e) + Math.log(goal.w) * e);
+    // move the centre in step with the zoom so the target stays put on screen
+    const f = from.w === goal.w ? e : (from.w - w) / (from.w - goal.w);
+    setView({ x: from.x + (goal.x - from.x) * f, y: from.y + (goal.y - from.y) * f, w });
+    if (t < 1) requestAnimationFrame(frame); else { moving = false; done(); }
+  })(performance.now());
+}
+
+function finish(animate) {
+  document.body.classList.add('over');
+  $('score').textContent = bestScore();
+  $('pips').style.display = 'none';
+
+  // close in: the dozen closest names set the zoom, then the best guess if it is near enough
+  const near = places.map(p => ({ p, d: Math.hypot(p.xy[0] - T[0], p.xy[1] - T[1]) })).sort((a, b) => a.d - b.d);
+  let r = Math.min(450, Math.max(90, near[11].d * 1.25));
+  const bg = state.g.reduce((a, g) => (!a || g.d < a.d ? g : a), null);
+  const bgd = Math.hypot(places[bg.p].xy[0] - T[0], places[bg.p].xy[1] - T[1]);
+  if (bgd < 3 * r) r = Math.max(r, bgd * 1.4);
+  zoomed.near = box(r, T[0], T[1]);
+  // the five nearest names, then the most notable
+  const order = near.map(n => n.p);
+  label($('labels'), zoomed.near, [...order.slice(0, 5), ...order.slice(5, 400).sort((a, b) => (b.imp - a.imp))], 16);
+
+  // further out: seas, ice shelves, coasts and lands, then ranges, stations and the like
+  zoomed.far = box(Math.max(1100, r * 3), T[0], T[1]);
+  label($('labels-far'), zoomed.far, places.filter(p => p.tier > 1).sort((a, b) => (b.tier - a.tier) || (b.imp - a.imp)), 18);
+
+  // the whole continent: the biggest names only
+  zoomed.all = box(D.edge, 0, 0);
+  label($('labels-all'), zoomed.all, places.filter(p => p.tier > 2).sort((a, b) => (b.nc - a.nc) || (b.imp - a.imp)), 20);
+
+  const end = () => {
+    const g = el('g', { transform: 'scale(.1)', id: 'coast' }); el('path', { class: 'ice', d: D.detail }, g);
+    $('coast').replaceWith(g);
+    show('near');
+  };
+  if (!animate) { setView(zoomed.near); return end(); }
+  fly(zoomed.near, end, 400);
+}
+
+function show(which) {
+  at = which;
+  for (const l of LEVELS) $(GROUP[l]).classList.toggle('on', l === which);
+  $('zoom-in').disabled = which === LEVELS[0];
+  $('zoom-out').disabled = which === LEVELS[LEVELS.length - 1];
+}
+function step(d) {
+  const next = LEVELS[LEVELS.indexOf(at) + d];
+  if (moving || !next) return;
+  for (const l of LEVELS) $(GROUP[l]).classList.remove('on');
+  fly(zoomed[next], () => show(next));
+}
+$('zoom-in').onclick = () => step(-1);
+$('zoom-out').onclick = () => step(1);
+
+$('share').onclick = () => {
+  // each guess as an arrow from it towards the pin, as they lie on the map; a bullseye for the closest place
+  const ARROWS = ['⬆️', '↗️', '➡️', '↘️', '⬇️', '↙️', '⬅️', '↖️'];
+  const sq = state.g.map(g => {
+    if (g.d <= closest) return '🎯';
+    const [x, y] = places[g.p].xy, a = Math.atan2(T[0] - x, -(T[1] - y));
+    return ARROWS[(Math.round(a / (Math.PI / 4)) + 8) % 8];
+  }).join('');
+  const name = infinite ? 'Infinite Wheretarctica:' : `Wheretarctica ${today}`;
+  navigator.clipboard.writeText(`${name} ${sq} ${bestScore()}\n${location.href}`);
+  $('share').textContent = '✓';
+};
+
+$('again').onclick = () => {
+  if (moving) return;
+  let t;
+  do t = D.targets[Math.floor(Math.random() * D.targets.length)]; while (t === answer);
+  startRound(t, null);
+};
+
+$('help').onclick = () => $('info').showModal();
+$('info').onclick = () => $('info').close();  // any click closes it
+
+main();
+</script>
+</body>
+</html>
