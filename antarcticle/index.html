@@ -7,7 +7,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="description" content="A free daily guessing game about Antarctica. Find a hidden pin in six guesses using distance and clues about temperature, height, ice thickness, ice flow, snowfall, humidity, wind and cloud, then explore heatmaps of the real data.">
+<meta name="description" content="A free daily guessing game about Antarctica. Find a hidden pin in six guesses using heatmaps of real data and clues about temperature, height, ice thickness, ice flow, snowfall, humidity, wind, cloud and distance from research stations.">
 <meta name="keywords" content="daily game, Antarctica, Antarctic climate, ice sheet, ice thickness, ice flow, glaciology, climate science, geography game, map game, learn Antarctica, polar science, Wordle-like, education, heatmap">
 <meta name="author" content="Sam Hutton">
 <meta name="robots" content="index, follow">
@@ -15,13 +15,13 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sam Hutton">
 <meta property="og:title" content="Antarcticle: a daily Antarctica climate and ice guessing game">
-<meta property="og:description" content="A free daily guessing game about Antarctica. Find a hidden pin in six guesses using distance and clues about temperature, height, ice thickness, ice flow, snowfall, humidity, wind and cloud, then explore heatmaps of the real data.">
+<meta property="og:description" content="A free daily guessing game about Antarctica. Find a hidden pin in six guesses using heatmaps of real data and clues about temperature, height, ice thickness, ice flow, snowfall, humidity, wind, cloud and distance from research stations.">
 <meta property="og:url" content="https://sam0fc.com/antarcticle/">
 <meta property="og:image" content="https://sam0fc.com/assets/antarcticle.png">
 <meta property="og:image:alt" content="Antarcticle: a map of Antarctica">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Antarcticle: a daily Antarctica climate and ice guessing game">
-<meta name="twitter:description" content="A free daily guessing game about Antarctica. Find a hidden pin in six guesses using distance and clues about temperature, height, ice thickness, ice flow, snowfall, humidity, wind and cloud, then explore heatmaps of the real data.">
+<meta name="twitter:description" content="A free daily guessing game about Antarctica. Find a hidden pin in six guesses using heatmaps of real data and clues about temperature, height, ice thickness, ice flow, snowfall, humidity, wind, cloud and distance from research stations.">
 <meta name="twitter:image" content="https://sam0fc.com/assets/antarcticle.png">
 <script type="application/ld+json">
 {
@@ -32,7 +32,7 @@
  ],
  "name": "Antarcticle",
  "url": "https://sam0fc.com/antarcticle/",
- "description": "A free daily guessing game about Antarctica. Find a hidden pin in six guesses using distance and clues about temperature, height, ice thickness, ice flow, snowfall, humidity, wind and cloud, then explore heatmaps of the real data.",
+ "description": "A free daily guessing game about Antarctica. Find a hidden pin in six guesses using heatmaps of real data and clues about temperature, height, ice thickness, ice flow, snowfall, humidity, wind, cloud and distance from research stations.",
  "image": "https://sam0fc.com/assets/antarcticle.png",
  "genre": [
   "Geography",
@@ -87,6 +87,9 @@
   dialog h2 { font-family: 'Source Sans 3', 'Source Sans Pro', sans-serif; margin: 0 0 .5rem; font-size: 1.4rem; }
   dialog p { margin: 0 0 .4rem; }
 
+  .key { display: flex; align-items: center; justify-content: center; gap: 3px; font-size: .9rem; margin: 0 0 .6rem; }
+  .key i { width: 1.6rem; height: 1rem; border-radius: 4px; }
+
   .mapwrap { position: relative; margin-top: auto; }
   #map { width: min(92vw, 62vh, 40rem); aspect-ratio: 1; display: block; border-radius: 50%;
          background: #26344d; cursor: crosshair; touch-action: manipulation; }
@@ -98,6 +101,7 @@
   .pin.pending { fill: none; stroke: #1e66f5; stroke-width: 2; }
   .num { font-family: 'Source Sans 3', 'Source Sans Pro', sans-serif; font-weight: 700; fill: #fff; text-anchor: middle;
          dominant-baseline: central; pointer-events: none; }
+  .base { fill: #fff; stroke: #11111b; stroke-width: 1; vector-effect: non-scaling-stroke; }
   .target { fill: #f38ba8; }
   .zone { fill: rgba(243, 139, 168, .15); stroke: #f38ba8; stroke-width: 1.5; stroke-dasharray: 4 4; vector-effect: non-scaling-stroke; }
 
@@ -107,13 +111,8 @@
   #go:disabled { opacity: .35; cursor: default; }
   body.over #go { display: none; }
 
-  #layers { display: none; flex-wrap: wrap; justify-content: center; gap: 4px; max-width: min(92vw, 40rem); }
-  body.over #layers { display: flex; }
-  #layers button { font: inherit; font-size: .8rem; padding: .2rem .55rem; border-radius: 6px; cursor: pointer;
-                   background: none; color: #9399b2; border: 1px solid #45475a; }
-  #layers button.on { color: #1e1e2e; background: #89b4fa; border-color: #89b4fa; }
-  #legend { display: none; align-items: center; gap: .5rem; font-size: .8rem; color: #9399b2; font-variant-numeric: tabular-nums; }
-  #legend.on { display: flex; }
+  #legend { visibility: hidden; display: flex; align-items: center; gap: .5rem; font-size: .8rem; color: #9399b2; font-variant-numeric: tabular-nums; }
+  #legend.on { visibility: visible; }
   #legend .bar { width: 12rem; height: 8px; border-radius: 4px; }
 
   #result { display: none; text-align: center; }
@@ -129,9 +128,14 @@
   thead th { text-align: center; padding: 0; }
   thead th span { display: inline-block; width: 1.4rem; height: 1.4rem; line-height: 1.4rem; border-radius: 50%;
                   background: #1e66f5; color: #fff; font-weight: 700; }
-  thead th small { display: block; color: #bac2de; font-size: .72rem; white-space: nowrap; }
+  th button { font: inherit; width: 100%; box-sizing: border-box; padding: .2rem .6rem; border-radius: 6px; cursor: pointer;
+              background: #45475a; color: #cdd6f4; border: 1px solid #6c7086; white-space: nowrap; }
+  th button:hover { border-color: #89b4fa; color: #89b4fa; }
+  th button.on { background: #89b4fa; border-color: #89b4fa; color: #1e1e2e; }
   td { background: #313244; border-radius: 6px; text-align: center; padding: .2rem 0; width: 2.9rem; color: #89b4fa; }
   td.same { background: #a6e3a1; color: #1e1e2e; }
+
+  @media (max-width: 480px) { td { width: 2.1rem; } th button { padding: .2rem .4rem; } }
 
   footer { margin-top: auto; max-width: 40rem; padding: 0 1rem; color: #7f849c; font-size: 0.75rem;
            line-height: 1.5; text-align: center; text-wrap: balance; }
@@ -142,12 +146,14 @@
 </style>
 </head>
 <body>
-<header class="sr-only"><h1>Antarcticle: the daily Antarctica climate and ice game</h1><p>A pin is hidden somewhere on the Antarctic ice. Each guess shows how far away you are and whether the hidden spot is further north, hotter, higher, thicker, faster flowing, snowier, more humid, windier, cloudier or further inland. Learn Antarctica from ERA5, ETOPO 2022 and ITS_LIVE data.</p></header>
+<header class="sr-only"><h1>Antarcticle: the daily Antarctica climate and ice game</h1><p>A pin is hidden somewhere on the Antarctic ice. Each guess shows how close you are and whether the hidden spot is further north, hotter, higher, thicker, faster flowing, snowier, more humid, windier, cloudier, further inland or further from a research station. Explore heatmaps of the real data as you play. Learn Antarctica from ERA5, ETOPO 2022 and ITS_LIVE data.</p></header>
 <a class="home" href="../index.html"><img src="../assets/cover.png" alt="Home"></a>
 <button class="round help" id="help" aria-label="How to play">?</button>
 <dialog id="info"><h2>Antarcticle</h2>
   <p>A pin is hidden somewhere on the ice.</p>
-  <p>Tap the map to guess. Each guess tells you how far away you are, and which way the hidden spot differs.</p>
+  <p>Tap the map to guess. Each guess tells you which way the hidden spot differs, and how close you are:</p>
+  <div class="key" id="key"></div>
+  <p>Tap a clue's name to see its heatmap, and again to hide it.</p>
   <p>6 guesses to land within 200 km.</p></dialog>
 
 <div class="mapwrap">
@@ -155,6 +161,7 @@
   <defs><clipPath id="iceclip"><path id="clip-path"/></clipPath></defs>
   <path class="ice" id="coast"/>
   <g clip-path="url(#iceclip)"><image class="heat" id="heat" preserveAspectRatio="none"/></g>
+  <g id="bases"></g>
   <g id="zone"></g>
   <g id="marks"></g>
 </svg>
@@ -162,7 +169,6 @@
 
 <button id="go" disabled>guess</button>
 <div id="result"><div class="big" id="big"></div><button id="share">copy</button> <button id="again">infinite</button></div>
-<div id="layers"></div>
 <div id="legend"><span id="lo"></span><span class="bar" id="bar"></span><span id="hi"></span></div>
 <table id="clues"><thead><tr><th></th></tr></thead><tbody></tbody></table>
 
@@ -171,6 +177,7 @@
   climatology (ECMWF / Copernicus, via <a href="https://weatherbench2.readthedocs.io/">WeatherBench 2</a>).
   Surface and bed from <a href="https://www.ncei.noaa.gov/products/etopo-global-relief-model">ETOPO 2022</a> (NOAA, using BedMachine Antarctica).
   Ice flow from <a href="https://its-live.jpl.nasa.gov/">ITS_LIVE</a> (NASA JPL).
+  Research stations from <a href="https://github.com/PolarGeospatialCenter/comnap-antarctic-facilities">COMNAP</a> (2019).
   Coastline and ice shelves from <a href="https://www.naturalearthdata.com/">Natural Earth</a>.
   All averaged onto a 25 km grid; ice shelf thickness is estimated from flotation.</p>
   <p>This game was created by <a href="../index.html">Sam0fc</a>, with assistance from an AI coding agent.</p>
@@ -197,6 +204,7 @@ const PARAMS = [
   { k: 'wind',   name: 'wind',      up: 'Windier',    down: 'Calmer',     tol: 0.3,  fmt: v => v.toFixed(1) + ' m/s', unit: 'm/s' },
   { k: 'cloud',  name: 'cloud',     up: 'Cloudier',   down: 'Clearer',    tol: 2,    fmt: v => Math.round(v) + '%', unit: '%' },
   { k: 'inland', name: 'inland', up: 'Inland',    down: 'Seaward',    tol: 25,   fmt: v => Math.round(v) + ' km', unit: 'km' },
+  { k: 'base',   name: 'distance from base', up: 'Further from a base', down: 'Nearer a base', tol: 25, fmt: v => Math.round(v) + ' km', unit: 'km' },
 ];
 
 /* ---------- geometry ---------- */
@@ -267,8 +275,7 @@ function startRound(t, storageKey) {
   pending = -1; $('go').disabled = true;
   document.body.classList.remove('over');
   $('share').textContent = 'copy';
-  $('layers').innerHTML = ''; $('heat').classList.remove('on'); $('legend').classList.remove('on');
-  update();
+  update(); showLayer(null);
 }
 
 /* ---------- clues ---------- */
@@ -281,19 +288,39 @@ function clue(p, guess) {
 const won = () => state.g.some(g => cellKm(g, target) <= WIN_KM);
 const over = () => won() || state.g.length >= TRIES;
 
+// closeness bands: distance from the pin in km, colour, meaning, square in the copied result
+const BANDS = [
+  [WIN_KM, '#a6e3a1', 'found it', '🎯'],
+  [600, '#cfe08a', '200 to 600 km away', '🟩'],
+  [1200, '#f4d67a', '600 to 1,200 km away', '🟨'],
+  [2000, '#f0975f', '1,200 to 2,000 km away', '🟧'],
+  [Infinity, '#d2596f', 'over 2,000 km away', '🟥'],
+];
+const band = g => BANDS.find(b => cellKm(g, target) <= b[0]);
+
 function render() {
   const head = $('clues').tHead.rows[0], body = $('clues').tBodies[0];
   head.innerHTML = '<th></th>'; body.innerHTML = '';
-  if (!state.g.length) { $('clues').style.display = 'none'; return; }
-  $('clues').style.display = '';
   state.g.forEach((g, i) => {
     const th = document.createElement('th');
-    th.innerHTML = `<span>${i + 1}</span><small>${Math.round(cellKm(g, target)).toLocaleString()} km</small>`;
+    th.innerHTML = `<span>${i + 1}</span>`;
     head.appendChild(th);
   });
+  if (state.g.length) {
+    const near = body.insertRow(), label = document.createElement('th');
+    label.setAttribute('aria-label', 'closeness'); near.appendChild(label);
+    state.g.forEach(g => {
+      const [d, col, says] = band(g), td = near.insertCell();
+      td.style.background = col; td.style.color = '#1e1e2e';
+      td.textContent = d === WIN_KM ? '✓' : ''; td.title = says; td.setAttribute('aria-label', says);
+    });
+  }
   for (const p of PARAMS) {
     const tr = body.insertRow();
-    const th = document.createElement('th'); th.textContent = p.name; tr.appendChild(th);
+    const th = document.createElement('th'), b = document.createElement('button');
+    b.textContent = p.name; b.title = 'show on the map';
+    b.onclick = () => showLayer(layer === p ? null : p);
+    th.appendChild(b); tr.appendChild(th);
     for (const g of state.g) {
       const c = clue(p, g), td = tr.insertCell();
       td.className = c.same ? 'same' : '';
@@ -375,30 +402,39 @@ function heat(p) {
   $('bar').style.background = `linear-gradient(90deg, ${RAMP.join(', ')})`;
   $('legend').classList.add('on');
 }
-function layers() {
-  const L = $('layers'); L.innerHTML = '';
-  const none = document.createElement('button'); none.textContent = 'map'; none.className = 'on';
-  const all = [none];
-  none.onclick = () => { all.forEach(b => b.classList.remove('on')); none.classList.add('on'); $('heat').classList.remove('on'); $('legend').classList.remove('on'); };
-  L.appendChild(none);
-  for (const p of PARAMS) {
-    const b = document.createElement('button'); b.textContent = p.name;
-    b.onclick = () => { all.forEach(x => x.classList.remove('on')); b.classList.add('on'); heat(p); };
-    all.push(b); L.appendChild(b);
+// the research stations, marked while the distance from base layer is showing
+function drawBases() {
+  $('bases').innerHTML = '';
+  for (const [name, lat, lon] of D.stations) {
+    const [x, y] = proj(lat, lon);
+    el('title', {}, el('circle', { class: 'base', cx: x, cy: y, r: px(3) }, $('bases'))).textContent = name;
   }
+}
+// show one heatmap, or the plain map (null); the clue names are the buttons
+let layer = null;
+function showLayer(p) {
+  layer = p;
+  $('heat').classList.remove('on'); $('legend').classList.remove('on'); $('bases').innerHTML = '';
+  if (p) heat(p);
+  if (p && p.k === 'base') drawBases();
+  markLayer();
+}
+function markLayer() {
+  document.querySelectorAll('#clues th button').forEach((b, i) => {
+    b.classList.toggle('on', PARAMS[i] === layer); b.setAttribute('aria-pressed', PARAMS[i] === layer);
+  });
 }
 
 /* ---------- flow ---------- */
 function update() {
-  render(); drawPins(); drawZone();
+  render(); markLayer(); drawPins(); drawZone();
   if (over()) {
     document.body.classList.add('over');
     $('big').textContent = won() ? `${state.g.length}/${TRIES}` : '✗';
-    if (!$('layers').children.length) layers();
   }
 }
 $('share').onclick = () => {
-  const sq = state.g.map(g => cellKm(g, target) <= WIN_KM ? '🟩' : cellKm(g, target) <= 600 ? '🟨' : '⬜').join('');
+  const sq = state.g.map(g => band(g)[3]).join('');
   const name = infinite ? 'Infinite Antarcticle:' : `Antarcticle ${today}`;
   navigator.clipboard.writeText(`${name} ${won() ? state.g.length : 'X'}/${TRIES} ${sq}\nhttps://sam0fc.com/antarcticle/`);
   $('share').textContent = '✓';
@@ -411,10 +447,11 @@ $('again').onclick = () => {
 $('help').onclick = () => $('info').showModal();
 $('info').onclick = () => $('info').close();
 
+$('key').innerHTML = 'far&nbsp;' + BANDS.map(b => `<i style="background:${b[1]}"></i>`).reverse().join('') + '&nbsp;found';
 $('coast').setAttribute('d', D.overview);
 $('clip-path').setAttribute('d', D.overview);
 svg.setAttribute('viewBox', `${-D.edge} ${-D.edge} ${2 * D.edge} ${2 * D.edge}`);
-window.addEventListener('resize', drawPins);
+window.addEventListener('resize', () => { drawPins(); if ($('bases').children.length) drawBases(); });
 startRound(D.targets[((day % D.targets.length) + D.targets.length) % D.targets.length], 'antarcticle:' + today);
 if (!localStorage.getItem('antarcticle:seen')) { localStorage.setItem('antarcticle:seen', 1); $('info').showModal(); }
 document.documentElement.style.opacity = 1;
