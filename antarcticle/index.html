@@ -400,7 +400,7 @@ function update() {
 $('share').onclick = () => {
   const sq = state.g.map(g => cellKm(g, target) <= WIN_KM ? '🟩' : cellKm(g, target) <= 600 ? '🟨' : '⬜').join('');
   const name = infinite ? 'Infinite Antarcticle:' : `Antarcticle ${today}`;
-  navigator.clipboard.writeText(`${name} ${won() ? state.g.length : 'X'}/${TRIES} ${sq}\n${location.href}`);
+  navigator.clipboard.writeText(`${name} ${won() ? state.g.length : 'X'}/${TRIES} ${sq}\nhttps://sam0fc.com/antarcticle/`);
   $('share').textContent = '✓';
 };
 $('again').onclick = () => {

@@ -449,7 +449,7 @@ $('share').onclick = () => {
     return ARROWS[(Math.round(a / (Math.PI / 4)) + 8) % 8];
   }).join('');
   const name = infinite ? 'Infinite Wheretarctica:' : `Wheretarctica ${today}`;
-  navigator.clipboard.writeText(`${name} ${sq} ${bestScore()}\n${location.href}`);
+  navigator.clipboard.writeText(`${name} ${sq} ${bestScore()}\nhttps://sam0fc.com/wheretarctica/`);
   $('share').textContent = '✓';
 };
 
