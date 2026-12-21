@@ -86,6 +86,8 @@
   dialog p { margin: 0; }
   #map { width: min(92vw, 70vh, 44rem); aspect-ratio: 1; display: block; border-radius: 50%; background: #26344d; }
   .ice { fill: #e6ebf8; stroke: #a6adc8; stroke-width: 0.6; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+  .shade { fill: #313244; fill-opacity: .72; fill-rule: evenodd; opacity: 0; transition: opacity .6s; pointer-events: none; }
+  .shade.on { opacity: 1; }
   .target { fill: #f38ba8; }
   .ring { fill: none; stroke: #f38ba8; vector-effect: non-scaling-stroke; stroke-width: 2; }
   .guess { fill: #1e66f5; stroke: #e6ebf8; vector-effect: non-scaling-stroke; stroke-width: 1.5; }
@@ -143,11 +145,12 @@
 <header class="sr-only"><h1>Wheretarctica: the daily Antarctica place-name game</h1><p>Each day a pin drops on Antarctica. Name a place as close to it as you can in three guesses, using over 20,000 official names from the SCAR Composite Gazetteer, then zoom in to see what's nearby. Play again with infinite mode.</p></header>
 <a class="home" href="../index.html"><img src="../assets/cover.png" alt="Home"></a>
 <button class="help" id="help" aria-label="How to play">?</button>
-<dialog id="info"><h2>Wheretarctica</h2><p>3 guesses to get as close as you can to the pin.</p></dialog>
+<dialog id="info"><h2>Wheretarctica</h2><p>3 guesses to get as close as you can to the pin. Each guess rules out everywhere further away.</p></dialog>
 
 <div class="mapwrap">
 <svg id="map" viewBox="-3400 -3400 6800 6800" aria-label="Map of Antarctica">
   <path class="ice" id="coast"/>
+  <path class="shade" id="shade"/>
   <g id="links"></g>
   <g id="labels" class="labels"></g>
   <g id="labels-far" class="labels"></g>
@@ -258,9 +261,41 @@ function startRound(i, storageKey) {
   el('circle', { class: 'ring', cx: T[0], cy: T[1], 'data-r': 9 }, $('marks'));
   el('circle', { class: 'target', cx: T[0], cy: T[1], 'data-r': 4 }, $('marks'));
   state.g.forEach(g => drawGuess(g, false));
-  pips();
-  setView(view);
-  if (over()) finish(false); else $('q').focus();
+  pips(); shade();
+  if (over()) return finish(false);
+  setView(playView()); if (view.w < 2000) detail();
+  $('q').focus();
+}
+
+/* ---------- ruled out ---------- */
+// only places nearer the pin than the best guess so far are still in play
+const away = p => km(target, [p.lat, p.lon]);
+const limit = () => Math.min(Infinity, ...state.g.map(g => away(places[g.p])));
+// the circle still in play, in map km: everywhere as near the pin as the best guess
+// is a circle on this projection too, centred a little off the pin
+function inPlay() {
+  const c = (90 + target[0]) * Math.PI / 180, a = limit() / R, rho = t => 2 * R * K * Math.tan(t / 2);
+  const m = (rho(c + a) + rho(c - a)) / 2, r = (rho(c + a) - rho(c - a)) / 2, l = target[1] * Math.PI / 180;
+  return { x: m * Math.sin(l), y: -m * Math.cos(l), r };
+}
+function shade() {
+  const on = state.g.length > 0 && !over();
+  $('shade').classList.toggle('on', on);
+  if (!on) return;
+  const { x, y, r } = inPlay(), E = 2 * D.edge;
+  $('shade').setAttribute('d', `M${-E} ${-E}H${E}V${E}H${-E}ZM${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0Z`);
+}
+// that circle with a little room around it, or the whole map if it is no smaller
+function playView() {
+  const whole = { x: 0, y: 0, w: 2 * D.edge };
+  if (!state.g.length) return whole;
+  const { x, y, r } = inPlay(), w = Math.max(180, 2 * r * 1.15);
+  return w < whole.w ? { x, y, w } : whole;
+}
+function detail() {  // the finer coastline, once zoomed in
+  if ($('coast').tagName !== 'path') return;
+  const g = el('g', { transform: 'scale(.1)', id: 'coast' }); el('path', { class: 'ice', d: D.detail }, g);
+  $('coast').replaceWith(g);
 }
 
 /* ---------- search ---------- */
@@ -270,13 +305,14 @@ function search(q) {
   if (!qn) return [];
   const qw = qn.split(' ');
   const out = [];
+  const lim = limit();
   for (const e of index) {
     let ok = true, j = 0;
     for (const w of qw) {  // each typed word starts a word of the name, in order
       while (j < e.words.length && !e.words[j].startsWith(w)) j++;
       if (j++ >= e.words.length) { ok = false; break; }
     }
-    if (!ok) continue;
+    if (!ok || !e.ps.some(p => away(p) < lim)) continue;
     const rank = (e.k === qn ? 1000 : 0) + (e.k.startsWith(qn) ? 100 : 0) + (e.primary ? 150 : 0) + e.imp * 4 - e.k.length / 4;
     out.push([rank, e]);
   }
@@ -316,8 +352,9 @@ function guess(e) {
   state.g.push(g);
   if (key) localStorage.setItem(key, JSON.stringify(state));
   $('q').value = ''; hits = []; showSugg();
-  drawGuess(g, true); pips(); setView(view);
+  drawGuess(g, true); pips(); shade(); setView(view);
   if (over()) finish(true);
+  else { const v = playView(); fly(v, () => { if (v.w < 2000) detail(); }, 0, 1200); }
 }
 // over after the last try, or as soon as a guess is the closest named place there is
 const over = () => state.g.length >= TRIES || state.g.some(g => g.d <= closest);
@@ -377,12 +414,15 @@ function label(group, v, order, max) {
   }
 }
 
-function fly(goal, done, delay = 0) {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { setView(goal); return done(); }
-  const from = { ...view }, t0 = performance.now() + delay, dur = 2000;
+let flight = 0;  // a new flight takes over from one still going
+function fly(goal, done, delay = 0, dur = 2000) {
+  const id = ++flight;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { moving = false; setView(goal); return done(); }
+  const from = { ...view }, t0 = performance.now() + delay;
   const ease = t => t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
   moving = true;
   (function frame(now) {
+    if (id !== flight) return;
     const t = Math.min(1, Math.max(0, (now - t0) / dur)), e = ease(t);
     const w = Math.exp(Math.log(from.w) * (1 - e) + Math.log(goal.w) * e);
     // move the centre in step with the zoom so the target stays put on screen
@@ -417,8 +457,7 @@ function finish(animate) {
   label($('labels-all'), zoomed.all, places.filter(p => p.tier > 2).sort((a, b) => (b.nc - a.nc) || (b.imp - a.imp)), 20);
 
   const end = () => {
-    const g = el('g', { transform: 'scale(.1)', id: 'coast' }); el('path', { class: 'ice', d: D.detail }, g);
-    $('coast').replaceWith(g);
+    detail();
     show('near');
   };
   if (!animate) { setView(zoomed.near); return end(); }
